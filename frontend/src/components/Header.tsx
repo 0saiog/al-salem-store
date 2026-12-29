@@ -7,7 +7,7 @@ import { useEscape, useLockBodyScroll } from '../lib/hooks'
 
 const NAV = [
   { to: '/materials', label: 'Materials' },
-  { to: '/collections', label: 'Collections' },
+  { to: '/collections', label: 'Families' },
   { to: '/projects', label: 'Projects' },
   { to: '/samples', label: 'Samples' },
   { to: '/trade', label: 'Trade' },
@@ -15,10 +15,10 @@ const NAV = [
 
 const MOBILE_NAV = [
   { to: '/materials', label: 'Materials', index: '01' },
-  { to: '/collections', label: 'Collections', index: '02' },
+  { to: '/collections', label: 'Families', index: '02' },
   { to: '/projects', label: 'Projects', index: '03' },
   { to: '/samples', label: 'Samples', index: '04' },
-  { to: '/trade', label: 'Trade program', index: '05' },
+  { to: '/trade', label: 'Trade accounts', index: '05' },
   { to: '/track', label: 'Track a request', index: '06' },
   { to: '/contact', label: 'Contact', index: '07' },
 ]
@@ -52,16 +52,16 @@ export function Header() {
         <div className="announce">
           <p>
             <span className="announce__dot" aria-hidden="true" />
-            Complimentary sample box · up to six finishes
-            <span className="announce__extra"> · standard freight free over $1,500</span>
+            Complimentary sample box · up to six samples
+            <span className="announce__extra"> · free standard delivery over EGP 30,000</span>
           </p>
         </div>
         <div className="container header-inner">
-          <Link to="/" className="brand" aria-label="STRATA — home">
+          <Link to="/" className="brand" aria-label="Al-Salem Store — home">
             <BrandMark />
             <span className="brand__text">
-              <span className="brand__word">STRATA</span>
-              <span className="brand__sub">Architectural Materials</span>
+              <span className="brand__word">AL-SALEM</span>
+              <span className="brand__sub">Building Materials</span>
             </span>
           </Link>
 
@@ -86,7 +86,7 @@ export function Header() {
               type="button"
               className="header-icon"
               onClick={() => openDrawer('samples')}
-              aria-label={`Open sample box, ${sampleCount} of 6 finishes`}
+              aria-label={`Open sample box, ${sampleCount} of 6 samples`}
             >
               <Layers size={18} aria-hidden="true" />
               <span className="header-icon__label">Samples</span>
@@ -121,8 +121,8 @@ export function Header() {
             <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
               <BrandMark />
               <span className="brand__text">
-                <span className="brand__word">STRATA</span>
-                <span className="brand__sub">Architectural Materials</span>
+                <span className="brand__word">AL-SALEM</span>
+                <span className="brand__sub">Building Materials</span>
               </span>
             </Link>
             <button type="button" className="mobile-menu__close" onClick={() => setMenuOpen(false)} aria-label="Close menu">
@@ -145,10 +145,10 @@ export function Header() {
           </nav>
           <div className="mobile-menu__foot container">
             <Link to="/samples" className="btn btn--oxide" onClick={() => setMenuOpen(false)}>
-              Order a sample box
+              Request samples
             </Link>
             <p>
-              Trade desk · <a href="mailto:trade@strata.supply">trade@strata.supply</a>
+              Trade desk · <a href="mailto:trade@alsalem.store">trade@alsalem.store</a>
             </p>
           </div>
         </div>

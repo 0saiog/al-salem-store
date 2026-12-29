@@ -1,5 +1,5 @@
 // GitHub Pages serves 404.html for unknown paths, which lets the client-side
-// router handle deep links such as /strata-materials/materials/tidal-travertine.
+// router handle deep links such as /al-salem-store/materials/portland-cement.
 import { copyFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 

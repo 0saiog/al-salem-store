@@ -16,7 +16,7 @@ export class HttpError extends Error {
 
 const REF_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
-export function makeReference(prefix: 'STR' | 'SMP' | 'TRD' | 'MSG'): string {
+export function makeReference(prefix: 'ALS' | 'SMP' | 'TRD' | 'MSG'): string {
   const now = new Date()
   const date = [
     String(now.getUTCFullYear()).slice(2),

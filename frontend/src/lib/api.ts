@@ -9,7 +9,7 @@ import {
 import { makeReference } from './format'
 
 /**
- * When VITE_API_URL is set the storefront talks to the STRATA backend
+ * When VITE_API_URL is set the storefront talks to the Al-Salem Store backend
  * (see ../backend). When it is empty — for example on a static-only preview —
  * requests are validated, priced and stored in this browser so every flow can
  * still be demonstrated end to end.
@@ -179,14 +179,14 @@ function errorMessage(error: unknown): string {
 // ------------------------------------------------------------------ storage
 
 export const STORAGE = {
-  store: 'strata:store:v1',
-  lastOrder: 'strata:last-order:v1',
-  localOrders: 'strata:local-orders:v1',
-  localSamples: 'strata:local-samples:v1',
-  localTrade: 'strata:local-trade:v1',
-  localMessages: 'strata:local-messages:v1',
-  localNewsletter: 'strata:local-newsletter:v1',
-  adminToken: 'strata:admin-token:v1',
+  store: 'alsalem:store:v1',
+  lastOrder: 'alsalem:last-order:v1',
+  localOrders: 'alsalem:local-orders:v1',
+  localSamples: 'alsalem:local-samples:v1',
+  localTrade: 'alsalem:local-trade:v1',
+  localMessages: 'alsalem:local-messages:v1',
+  localNewsletter: 'alsalem:local-newsletter:v1',
+  adminToken: 'alsalem:admin-token:v1',
 } as const
 
 export function readJson<T>(key: string, fallback: T): T {
@@ -318,7 +318,7 @@ function buildLocalOrder(payload: OrderPayload): OrderDto {
   const freight = estimateFreight(payload.deliveryMethod, subtotal)
   const now = new Date().toISOString()
   return {
-    reference: makeReference('STR'),
+    reference: makeReference('ALS'),
     status: 'requested',
     createdAt: now,
     updatedAt: now,
@@ -331,7 +331,7 @@ function buildLocalOrder(payload: OrderPayload): OrderDto {
     subtotal,
     freight,
     total: subtotal + freight,
-    currency: 'USD',
+    currency: 'EGP',
   }
 }
 

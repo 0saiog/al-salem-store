@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS orders (
   subtotal_cents INTEGER NOT NULL,
   freight_cents INTEGER NOT NULL,
   total_cents INTEGER NOT NULL,
-  currency TEXT NOT NULL DEFAULT 'USD',
+  currency TEXT NOT NULL DEFAULT 'EGP',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );

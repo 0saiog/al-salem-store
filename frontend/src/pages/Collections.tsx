@@ -6,25 +6,26 @@ import { asset, cx, money } from '../lib/format'
 import { usePageTitle } from '../lib/hooks'
 
 export function Collections() {
-  usePageTitle('Collections')
+  usePageTitle('Families')
 
   return (
     <>
       <section className="page-hero">
         <div className="container page-hero__grid">
           <div>
-            <p className="eyebrow">Collections</p>
+            <p className="eyebrow">Material families</p>
             <h1 className="display-xl page-hero__title">
               Six ways to <em>build.</em>
             </h1>
           </div>
           <div className="page-hero__aside">
             <p className="lead">
-              Every family is a small, deliberately edited collection — nothing we wouldn’t specify ourselves. Each
-              one is finished in our workshop, sampled by hand and priced by the square metre, panel or block.
+              Every family is a short, deliberately edited range — nothing we wouldn’t put on site ourselves. Each
+              line is stocked or produced in Egypt, sampled for inspection and priced per bag, tonne, square metre or
+              sheet.
             </p>
             <p className="page-hero__meta">
-              {CATEGORIES.length} collections · {PRODUCTS.length} materials · {PRODUCTS.length * 3} finishes
+              {CATEGORIES.length} families · {PRODUCTS.length} materials · {PRODUCTS.length * 3} grades &amp; sizes
             </p>
           </div>
         </div>
@@ -48,7 +49,7 @@ export function Collections() {
                 >
                   <img
                     src={asset(category.image)}
-                    alt={`${category.name} collection`}
+                    alt={`${category.name} materials`}
                     loading="lazy"
                     width={1400}
                     height={900}
@@ -59,13 +60,13 @@ export function Collections() {
                 </Link>
                 <div className="collection-row__body">
                   <p className="eyebrow">
-                    Collection {category.index} · {items.length} materials
+                    Family {category.index} · {items.length} materials
                   </p>
                   <h2 className="display-md">{category.name}</h2>
                   <p className="lead">{category.editorial}</p>
 
                   <div className="palette">
-                    <span className="palette__label">Palette</span>
+                    <span className="palette__label">Key tones</span>
                     <span className="palette__swatches" aria-hidden="true">
                       {category.palette.map((color) => (
                         <span key={color} className="palette__swatch" style={{ background: color }} />
@@ -102,17 +103,17 @@ export function Collections() {
       <section className="cta-band">
         <div className="container cta-band__inner">
           <div>
-            <p className="eyebrow eyebrow--light">Between two collections?</p>
+            <p className="eyebrow eyebrow--light">Between two families?</p>
             <h2 className="display-md">
-              Compare finishes <em>side by side.</em>
+              Compare samples <em>side by side.</em>
             </h2>
             <p>
-              Order up to six samples and judge them in your own light. Complimentary, hand-cut and dispatched within
-              two working days.
+              Request up to six samples and check grade, colour and texture in daylight before you specify.
+              Complimentary, prepared at our yard and dispatched within two working days.
             </p>
           </div>
           <Link to="/samples" className="btn btn--light">
-            Order samples <ArrowRight size={16} aria-hidden="true" />
+            Request samples <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>

@@ -26,7 +26,7 @@ export function Footer() {
       setMessage(
         result.alreadySubscribed
           ? 'You are already on the list — thank you.'
-          : 'You are on the list. The next Quarry Notes will land in your inbox.',
+          : 'You are on the list. The next Site Bulletin will land in your inbox.',
       )
       setEmail('')
     } catch (err) {
@@ -40,26 +40,26 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <Link to="/" className="brand brand--footer" aria-label="STRATA — home">
+            <Link to="/" className="brand brand--footer" aria-label="Al-Salem Store — home">
               <BrandMark />
               <span className="brand__text">
-                <span className="brand__word">STRATA</span>
-                <span className="brand__sub">Architectural Materials</span>
+                <span className="brand__word">AL-SALEM</span>
+                <span className="brand__sub">Building Materials</span>
               </span>
             </Link>
             <p className="footer-brand__copy">
-              Hand-finished concrete, stone, timber, metal and glass for people who care how a building feels.
-              Sourced with care, finished by hand, delivered to studios worldwide.
+              Egyptian building materials and structural systems — cement, steel, aggregates, masonry, insulation
+              and façade finishes — supplied to contractors, engineers and owners across the country.
             </p>
             <dl className="footer-brand__details">
               <div>
-                <dt>Workshop &amp; warehouse</dt>
+                <dt>Yard &amp; warehouse</dt>
                 <dd>Shaq El-Thoaban, Cairo, Egypt</dd>
               </div>
               <div>
                 <dt>Trade desk</dt>
                 <dd>
-                  <a href="mailto:trade@strata.supply">trade@strata.supply</a>
+                  <a href="mailto:trade@alsalem.store">trade@alsalem.store</a>
                 </dd>
               </div>
               <div>
@@ -81,12 +81,12 @@ export function Footer() {
               </ul>
             </div>
             <div className="footer-col">
-              <h3 className="footer-col__title">Studio</h3>
+              <h3 className="footer-col__title">Explore</h3>
               <ul>
-                <li><Link to="/collections">Collections</Link></li>
+                <li><Link to="/collections">Families</Link></li>
                 <li><Link to="/projects">Projects</Link></li>
                 <li><Link to="/samples">Sample box</Link></li>
-                <li><Link to="/trade">Trade program</Link></li>
+                <li><Link to="/trade">Contractor accounts</Link></li>
                 <li><Link to="/track">Track a request</Link></li>
                 <li><Link to="/contact">Contact the trade desk</Link></li>
               </ul>
@@ -94,7 +94,7 @@ export function Footer() {
             <div className="footer-col">
               <h3 className="footer-col__title">Practical</h3>
               <ul>
-                <li><Link to="/contact#faq">Ordering &amp; freight FAQ</Link></li>
+                <li><Link to="/contact#faq">Ordering &amp; delivery FAQ</Link></li>
                 <li><Link to="/samples">Sample policy</Link></li>
                 <li><Link to="/checkout">Order request</Link></li>
                 <li><Link to="/admin">Trade desk login</Link></li>
@@ -105,8 +105,8 @@ export function Footer() {
 
         <div className="footer-news">
           <div className="footer-news__intro">
-            <p className="eyebrow">The Quarry Notes</p>
-            <p className="footer-news__title">New materials, projects and finish notes — once a month, no noise.</p>
+            <p className="eyebrow">The Site Bulletin</p>
+            <p className="footer-news__title">New stock, project notes and price updates — once a month, no noise.</p>
           </div>
           {status === 'done' ? (
             <p className="footer-news__success" role="status">
@@ -121,7 +121,7 @@ export function Footer() {
                 id="footer-newsletter-email"
                 className="newsletter__input"
                 type="email"
-                placeholder="you@practice.com"
+                placeholder="you@company.com"
                 value={email}
                 onChange={(event) => {
                   setEmail(event.target.value)
@@ -144,9 +144,9 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} STRATA Architectural Materials. Demonstration storefront.</p>
+          <p>© {new Date().getFullYear()} Al-Salem Store. Demonstration storefront.</p>
           <p className="footer-bottom__meta">
-            Prices in USD · Orders confirmed by proforma invoice · Photography via Unsplash &amp; Pexels
+            Prices in EGP · Orders confirmed by proforma invoice · Photography via Pexels
           </p>
         </div>
       </div>

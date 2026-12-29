@@ -41,7 +41,7 @@ export class DataStore {
 
   createOrder(order: NewOrder): OrderDto {
     const now = nowIso()
-    const reference = makeReference('STR')
+    const reference = makeReference('ALS')
     this.db.exec('BEGIN IMMEDIATE')
     try {
       const result = this.db
@@ -51,7 +51,7 @@ export class DataStore {
             address_line1, address_line2, city, region, postal_code, country,
             project_name, project_stage, notes, delivery_method, payment_method,
             subtotal_cents, freight_cents, total_cents, currency, created_at, updated_at
-          ) VALUES (?, 'requested', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'USD', ?, ?)`,
+          ) VALUES (?, 'requested', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'EGP', ?, ?)`,
         )
         .run(
           reference,
@@ -152,7 +152,7 @@ export class DataStore {
       subtotal: centsToAmount(num(row.subtotal_cents)),
       freight: centsToAmount(num(row.freight_cents)),
       total: centsToAmount(num(row.total_cents)),
-      currency: str(row.currency) || 'USD',
+      currency: str(row.currency) || 'EGP',
     }
   }
 

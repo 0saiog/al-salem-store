@@ -43,12 +43,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     env.NODE_ENV === 'production' ? 'production' : env.NODE_ENV === 'test' ? 'test' : 'development'
   const isProduction = appEnv === 'production'
 
-  const adminEmail = (env.ADMIN_EMAIL ?? 'admin@strata.supply').trim().toLowerCase()
-  const adminPassword = env.ADMIN_PASSWORD ?? (isProduction ? '' : 'strata-admin-dev')
+  const adminEmail = (env.ADMIN_EMAIL ?? 'admin@alsalem.store').trim().toLowerCase()
+  const adminPassword = env.ADMIN_PASSWORD ?? (isProduction ? '' : 'alsalem-admin-dev')
   const adminPasswordHash =
     env.ADMIN_PASSWORD_HASH?.trim() || (adminPassword ? bcrypt.hashSync(adminPassword, 10) : '')
 
-  const jwtSecret = env.JWT_SECRET?.trim() || (isProduction ? '' : 'strata-local-dev-jwt-secret')
+  const jwtSecret = env.JWT_SECRET?.trim() || (isProduction ? '' : 'alsalem-local-dev-jwt-secret')
 
   if (isProduction && !adminPasswordHash) {
     throw new Error('ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH) must be set in production.')
@@ -67,7 +67,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 
   const databasePath =
     env.DATABASE_PATH?.trim() ||
-    (appEnv === 'test' ? ':memory:' : path.resolve(process.cwd(), 'data', 'strata.db'))
+    (appEnv === 'test' ? ':memory:' : path.resolve(process.cwd(), 'data', 'alsalem.db'))
 
   return {
     env: appEnv,
@@ -77,16 +77,16 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     corsOrigins,
     adminEmail,
     adminPasswordHash,
-    jwtSecret: jwtSecret || 'strata-local-dev-jwt-secret',
+    jwtSecret: jwtSecret || 'alsalem-local-dev-jwt-secret',
     jwtExpiresInSeconds: intFromEnv(env.JWT_EXPIRES_IN_SECONDS, 60 * 60 * 12),
-    freeFreightThresholdCents: intFromEnv(env.FREE_FREIGHT_THRESHOLD_CENTS, 150_000),
-    standardFreightCents: intFromEnv(env.STANDARD_FREIGHT_CENTS, 12_000),
-    priorityFreightLowCents: intFromEnv(env.PRIORITY_FREIGHT_LOW_CENTS, 24_000),
-    priorityFreightHighCents: intFromEnv(env.PRIORITY_FREIGHT_HIGH_CENTS, 14_000),
+    freeFreightThresholdCents: intFromEnv(env.FREE_FREIGHT_THRESHOLD_CENTS, 3_000_000),
+    standardFreightCents: intFromEnv(env.STANDARD_FREIGHT_CENTS, 90_000),
+    priorityFreightLowCents: intFromEnv(env.PRIORITY_FREIGHT_LOW_CENTS, 160_000),
+    priorityFreightHighCents: intFromEnv(env.PRIORITY_FREIGHT_HIGH_CENTS, 110_000),
     trustProxy: isProduction || env.TRUST_PROXY === '1',
     resendApiKey: env.RESEND_API_KEY?.trim() || '',
-    emailFrom: env.EMAIL_FROM?.trim() || 'STRATA <onboarding@resend.dev>',
+    emailFrom: env.EMAIL_FROM?.trim() || 'Al-Salem Store <onboarding@resend.dev>',
     notificationEmail: env.NOTIFICATION_EMAIL?.trim() || adminEmail,
-    frontendUrl: (env.FRONTEND_URL?.trim() || 'https://0saiog.github.io/strata-materials').replace(/\/$/, ''),
+    frontendUrl: (env.FRONTEND_URL?.trim() || 'https://0saiog.github.io/al-salem-store').replace(/\/$/, ''),
   }
 }

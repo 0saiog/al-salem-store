@@ -73,7 +73,7 @@ export function Track() {
               Enter the reference from your order request and the email address you used. We’ll show its current
               status, lines and delivery details.
             </p>
-            <p className="page-hero__meta">References look like STR-261228-AB12</p>
+            <p className="page-hero__meta">References look like ALS-261228-AB12</p>
           </div>
         </div>
       </section>
@@ -96,7 +96,7 @@ export function Track() {
                   if (errors.reference) setErrors({})
                 }}
                 error={errors.reference}
-                placeholder="STR-261228-AB12"
+                placeholder="ALS-261228-AB12"
                 autoComplete="off"
               />
               <Field
@@ -169,15 +169,22 @@ export function Track() {
                   <div className="confirm-totals__total">
                     <dt>Estimated total</dt>
                     <dd>
-                      {money(order.total)} <small>{order.currency}</small>
+                      {money(order.total)}
                     </dd>
                   </div>
                 </dl>
                 <p className="panel__note">
-                  Ship to {order.shipping.addressLine1}
-                  {order.shipping.addressLine2 ? `, ${order.shipping.addressLine2}` : ''}, {order.shipping.city}{' '}
-                  {order.shipping.postalCode}, {order.shipping.country}. Questions? Quote this reference when you{' '}
-                  <Link to="/contact">contact the trade desk</Link>.
+                  Deliver to{' '}
+                  {[
+                    order.shipping.addressLine1,
+                    order.shipping.addressLine2,
+                    order.shipping.city,
+                    order.shipping.postalCode,
+                    order.shipping.country,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                  . Questions? Quote this reference when you <Link to="/contact">contact the trade desk</Link>.
                 </p>
               </div>
             ) : (
@@ -188,7 +195,7 @@ export function Track() {
                 <h3>Your request details will appear here.</h3>
                 <p>
                   Requests are held by the trade desk and updated as they move from received to confirmed, in production
-                  and shipped.
+                  and dispatched.
                 </p>
                 <Link to="/contact" className="text-link">
                   Need help finding your reference? <ArrowRight size={14} aria-hidden="true" />

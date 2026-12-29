@@ -33,7 +33,7 @@ export function createPublicRouter(
 
   router.get('/catalog', (_req, res) => {
     res.json({
-      currency: 'USD',
+      currency: 'EGP',
       freeFreightThreshold: centsToAmount(config.freeFreightThresholdCents),
       products: CATALOG.map((product) => ({
         ...product,
@@ -54,9 +54,9 @@ export function createPublicRouter(
       if (seen.has(key)) {
         throw new HttpError(
           400,
-          'This order contains the same material and finish twice. Adjust the quantity on a single line instead.',
+          'This order contains the same material and option twice. Adjust the quantity on a single line instead.',
           'duplicate_item',
-          [{ path: `items.${index}`, message: 'Duplicate material and finish' }],
+          [{ path: `items.${index}`, message: 'Duplicate material and option' }],
         )
       }
       seen.add(key)
@@ -74,9 +74,9 @@ export function createPublicRouter(
       if (!finish) {
         throw new HttpError(
           400,
-          `Choose an available finish for ${product.name}.`,
+          `Choose an available option for ${product.name}.`,
           'unknown_finish',
-          [{ path: `items.${index}.finishId`, message: 'Unknown finish' }],
+          [{ path: `items.${index}.finishId`, message: 'Unknown option' }],
         )
       }
       if (item.quantity < product.minQty) {
@@ -152,8 +152,8 @@ export function createPublicRouter(
       }
       const finish = findFinish(product, item.finishId)
       if (!finish) {
-        throw new HttpError(400, `Choose an available finish for ${product.name}.`, 'unknown_finish', [
-          { path: `items.${index}.finishId`, message: 'Unknown finish' },
+        throw new HttpError(400, `Choose an available option for ${product.name}.`, 'unknown_finish', [
+          { path: `items.${index}.finishId`, message: 'Unknown option' },
         ])
       }
       return {

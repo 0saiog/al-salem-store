@@ -17,11 +17,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
     const finish = product.finishes[0]
     const result = addSample(product.id, finish.id)
     if (result === 'added') {
-      toast(`Sample added — ${product.name}, ${finish.name}. Change finish on the material page.`)
+      toast(`Sample added — ${product.name}, ${finish.name}. Change option on the product page.`)
     } else if (result === 'exists') {
-      toast('That finish is already in your sample box. Choose another finish on the material page.')
+      toast('That sample is already in your sample box. Choose another option on the product page.')
     } else if (result === 'full') {
-      toast('Your sample box is full (six finishes). Remove one before adding another.')
+      toast('Your sample box is full (six samples). Remove one before adding another.')
     }
   }
 
@@ -44,7 +44,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <div className="product-card__body">
         <p className="product-card__meta">
           <span>{product.category}</span>
-          <span>{product.finishes.length} finishes</span>
+          <span>{product.finishes.length} options</span>
         </p>
         <h3 className="product-card__title">
           <Link to={`/materials/${product.slug}`}>{product.name}</Link>

@@ -2,7 +2,7 @@ import { ArrowRight, Layers, ShoppingBag, Trash2, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
-import { MAX_SAMPLES, PRODUCT_BY_ID, findFinish } from '../data/products'
+import { FREE_FREIGHT_THRESHOLD, MAX_SAMPLES, PRODUCT_BY_ID, STANDARD_FREIGHT, findFinish } from '../data/products'
 import { asset, cx, money } from '../lib/format'
 import { useEscape, useLockBodyScroll } from '../lib/hooks'
 import { QuantityStepper } from './QuantityStepper'
@@ -32,7 +32,7 @@ export function CartDrawer() {
 
   if (!drawerOpen) return null
 
-  const freeFreight = subtotal >= 1500
+  const freeFreight = subtotal >= FREE_FREIGHT_THRESHOLD
 
   return (
     <div className="overlay-root">
@@ -40,7 +40,7 @@ export function CartDrawer() {
       <aside className="drawer" role="dialog" aria-modal="true" aria-label="Order and sample box">
         <div className="drawer__head">
           <div>
-            <p className="eyebrow">STRATA</p>
+            <p className="eyebrow">AL-SALEM STORE</p>
             <h2 className="drawer__title">{drawerTab === 'order' ? 'Your order' : 'Your sample box'}</h2>
           </div>
           <button ref={closeRef} type="button" className="icon-close" onClick={closeDrawer} aria-label="Close panel">
@@ -76,8 +76,8 @@ export function CartDrawer() {
                 <span className="drawer__empty-icon" aria-hidden="true">
                   <ShoppingBag size={26} strokeWidth={1.3} />
                 </span>
-                <h3>Your order is quiet.</h3>
-                <p>Browse the library and add materials in the finishes you want. We price every line from the catalog.</p>
+                <h3>Nothing in your order yet.</h3>
+                <p>Browse the catalogue and add materials in the grade or size you need. Every line is priced from the list.</p>
                 <Link to="/materials" className="btn btn--full">
                   Explore materials <ArrowRight size={15} aria-hidden="true" />
                 </Link>
@@ -134,9 +134,9 @@ export function CartDrawer() {
               <span className="drawer__empty-icon" aria-hidden="true">
                 <Layers size={26} strokeWidth={1.3} />
               </span>
-              <h3>No finishes chosen yet.</h3>
+              <h3>No samples chosen yet.</h3>
               <p>
-                Pick up to {MAX_SAMPLES} finishes and we’ll hand-cut a sample box for you — complimentary, dispatched in two
+                Pick up to {MAX_SAMPLES} samples and we’ll prepare a sample pack for you — complimentary, dispatched in two
                 working days.
               </p>
               <Link to="/samples" className="btn btn--full">
@@ -147,8 +147,8 @@ export function CartDrawer() {
             <>
               <p className="drawer__hint">
                 {MAX_SAMPLES - sampleCount === 0
-                  ? 'Your box is full — six finishes is the maximum.'
-                  : `You can add ${MAX_SAMPLES - sampleCount} more ${MAX_SAMPLES - sampleCount === 1 ? 'finish' : 'finishes'} to this box.`}
+                  ? 'Your box is full — six samples is the maximum.'
+                  : `You can add ${MAX_SAMPLES - sampleCount} more ${MAX_SAMPLES - sampleCount === 1 ? 'sample' : 'samples'} to this box.`}
               </p>
               <ul className="drawer__list">
                 {sampleLines.map((line) => {
@@ -191,8 +191,8 @@ export function CartDrawer() {
             </div>
             <p className="drawer__note">
               {freeFreight
-                ? 'Standard freight is complimentary on this order.'
-                : 'Standard freight from $120, complimentary over $1,500. Confirmed on your proforma invoice.'}
+                ? 'Standard delivery is complimentary on this order.'
+                : `Standard delivery from ${money(STANDARD_FREIGHT)}, complimentary over ${money(FREE_FREIGHT_THRESHOLD)}. Confirmed on your proforma invoice.`}
             </p>
             <Link to="/checkout" className="btn btn--full">
               Review order request <ArrowRight size={15} aria-hidden="true" />
@@ -210,7 +210,7 @@ export function CartDrawer() {
                 <span key={index} className={cx('sample-dots__dot', index < sampleCount && 'is-filled')} />
               ))}
               <span className="sample-dots__label">
-                {sampleCount} of {MAX_SAMPLES} finishes
+                {sampleCount} of {MAX_SAMPLES} samples
               </span>
             </div>
             <Link to="/samples" className="btn btn--full">

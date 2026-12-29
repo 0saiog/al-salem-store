@@ -6,7 +6,7 @@ import { PRODUCTS, type Product } from '../data/products'
 import { asset, money } from '../lib/format'
 import { useEscape, useLockBodyScroll } from '../lib/hooks'
 
-const QUICK_SEARCHES = ['Travertine', 'Oak', 'Bronze', 'Glass', 'Terracotta', 'Lime']
+const QUICK_SEARCHES = ['Cement', 'Rebar', 'Brick', 'XPS', 'Porcelain', 'Aggregate']
 
 function matches(product: Product, tokens: string[]): boolean {
   if (tokens.length === 0) return true
@@ -40,9 +40,9 @@ export function SearchOverlay() {
   if (!searchOpen) return null
 
   return (
-    <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Search the library">
+    <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Search the catalogue">
       <div className="container search-overlay__bar">
-        <p className="eyebrow">Search the library</p>
+        <p className="eyebrow">Search the catalogue</p>
         <button type="button" className="icon-close" onClick={closeSearch} aria-label="Close search">
           <X size={20} aria-hidden="true" />
         </button>
@@ -53,7 +53,7 @@ export function SearchOverlay() {
           <input
             className="search-box__input"
             type="search"
-            placeholder="Travertine, fumed oak, bronze…"
+            placeholder="Cement, rebar, brick, XPS…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             autoFocus
@@ -83,8 +83,8 @@ export function SearchOverlay() {
 
         {results.length === 0 ? (
           <div className="search-overlay__empty">
-            <h3>Nothing in the library matches that.</h3>
-            <p>Try a material family, a finish, or an application such as “floor”, “facade” or “lobby”.</p>
+            <h3>Nothing in the catalogue matches that.</h3>
+            <p>Try a material name, a grade, or a use such as “roof”, “slab” or “facade”.</p>
             <button
               type="button"
               className="btn btn--ghost"

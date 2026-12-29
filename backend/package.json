@@ -1,8 +1,8 @@
 {
-  "name": "strata-materials-api",
+  "name": "alsalem-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Order, sample and trade-account API for the STRATA architectural materials storefront.",
+  "description": "Order, sample and contractor-account API for the Al-Salem Store building materials storefront.",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"

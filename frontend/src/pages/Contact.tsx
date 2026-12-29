@@ -102,7 +102,7 @@ export function Contact() {
           </div>
           <div className="page-hero__aside">
             <p className="lead">
-              Questions about a finish, a lead time, an order request or a specification? A person on the trade desk
+              Questions about a grade, a lead time, an order request or a specification? A person on the trade desk
               reads every message and replies within one working day.
             </p>
             <p className="page-hero__meta">Sunday – Thursday · 09:00 – 17:00 EET · Replies within one working day</p>
@@ -118,18 +118,18 @@ export function Contact() {
               Real people, <em>real materials.</em>
             </h2>
             <p className="lead">
-              We’re a small team of makers and specifiers in Cairo. If you’re unsure which finish suits your light,
-              which adhesive suits your substrate, or how soon a crate can reach site, just ask.
+              We’re a small team of materials people in Cairo. If you’re unsure which grade suits your mix,
+              which membrane suits your roof, or how soon a load can reach site, just ask.
             </p>
             <dl className="contact-details">
               <div>
                 <dt>Email</dt>
                 <dd>
-                  <a href="mailto:trade@strata.supply">trade@strata.supply</a>
+                  <a href="mailto:trade@alsalem.store">trade@alsalem.store</a>
                 </dd>
               </div>
               <div>
-                <dt>Workshop &amp; warehouse</dt>
+                <dt>Yard &amp; warehouse</dt>
                 <dd>Shaq El-Thoaban, Cairo, Egypt</dd>
               </div>
               <div>
@@ -140,7 +140,7 @@ export function Contact() {
             <ul className="contact-links">
               <li>
                 <Link to="/samples">
-                  Order a sample box <ArrowRight size={14} aria-hidden="true" />
+                  Request a sample pack <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -150,7 +150,7 @@ export function Contact() {
               </li>
               <li>
                 <Link to="/trade">
-                  Apply to the trade program <ArrowRight size={14} aria-hidden="true" />
+                  Apply for a contractor account <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               <li>
@@ -180,7 +180,7 @@ export function Contact() {
                 )}
                 <div className="success-panel__actions">
                   <Link to="/materials" className="btn">
-                    Back to the library <ArrowRight size={15} aria-hidden="true" />
+                    Back to the catalogue <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                   <button type="button" className="btn btn--ghost" onClick={reset}>
                     Send another message
@@ -214,7 +214,7 @@ export function Contact() {
                     inputMode="email"
                   />
                   <Field
-                    label="Company or practice"
+                    label="Company"
                     name="company"
                     value={form.company}
                     onChange={(value) => update('company', value)}
@@ -264,11 +264,11 @@ export function Contact() {
       <section className="section section--sand" id="faq">
         <div className="container faq-layout">
           <div className="faq-layout__intro">
-            <p className="eyebrow">Ordering FAQ</p>
+            <p className="eyebrow">Ordering &amp; delivery FAQ</p>
             <h2 className="display-md">
               Questions, <em>answered.</em>
             </h2>
-            <p className="lead">Ordering, samples, freight and payment — the short version. Anything else, send us a message.</p>
+            <p className="lead">Ordering, samples, delivery and payment — the short version. Anything else, send us a message.</p>
           </div>
           <div className="faq-list">
             {FAQS.map((faq, index) => (

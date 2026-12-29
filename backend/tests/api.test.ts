@@ -23,7 +23,7 @@ const validCustomer = {
   lastName: 'Hassan',
   email: 'Mona@Example.com',
   phone: '+20 100 000 0000',
-  company: 'Atelier Nile',
+  company: 'Nile Build Co',
   vatNumber: '',
 }
 
@@ -40,12 +40,12 @@ function orderPayload(overrides: Record<string, unknown> = {}) {
   return {
     customer: validCustomer,
     shipping: validShipping,
-    project: { name: 'Nile Pavilion', stage: 'Design development', notes: 'Curbside delivery' },
+    project: { name: 'Maadi Residence', stage: 'Superstructure', notes: 'Curbside delivery' },
     deliveryMethod: 'standard',
     paymentMethod: 'invoice',
     items: [
-      { productId: 'bfc-01', finishId: 'natural-grey', quantity: 20 },
-      { productId: 'vam-05', finishId: 'honed', quantity: 6 },
+      { productId: 'cem-01', finishId: 'cem-ii-a-l', quantity: 40 },
+      { productId: 'reb-04', finishId: 'rebar-12', quantity: 2 },
     ],
     acceptTerms: true,
     ...overrides,
@@ -59,14 +59,15 @@ describe('service basics', () => {
     assert.equal(res.body.emailNotifications, false)
   })
 
-  it('publishes the public catalog with prices in dollars', async () => {
+  it('publishes the public catalog with prices in Egyptian pounds', async () => {
     const res = await request(app).get('/api/catalog').expect(200)
-    assert.equal(res.body.currency, 'USD')
-    assert.equal(res.body.freeFreightThreshold, 1500)
+    assert.equal(res.body.currency, 'EGP')
+    assert.equal(res.body.freeFreightThreshold, 30000)
     assert.equal(res.body.products.length, 16)
-    const concrete = res.body.products.find((p: { id: string }) => p.id === 'bfc-01')
-    assert.equal(concrete.price, 118)
-    assert.equal(concrete.unit, 'm²')
+    const cement = res.body.products.find((p: { id: string }) => p.id === 'cem-01')
+    assert.equal(cement.price, 255)
+    assert.equal(cement.unit, '50 kg bag')
+    assert.equal(cement.minQty, 40)
   })
 
   it('returns JSON 404 for unknown endpoints', async () => {
@@ -95,79 +96,87 @@ describe('orders', () => {
     }
     const res = await request(app).post('/api/orders').send(tampered).expect(201)
     const order = res.body.order
-    assert.match(order.reference, /^STR-\d{6}-[A-Z2-9]{4}$/)
+    assert.match(order.reference, /^ALS-\d{6}-[A-Z2-9]{4}$/)
     assert.equal(order.status, 'requested')
-    // 20 × $118 + 6 × $320 = $4,280 → above the $1,500 free-freight threshold
-    assert.equal(order.subtotal, 4280)
+    assert.equal(order.currency, 'EGP')
+    // 40 x EGP 255 + 2 x EGP 35,500 = EGP 81,200 — above the EGP 30,000 free-delivery threshold
+    assert.equal(order.subtotal, 81200)
     assert.equal(order.freight, 0)
-    assert.equal(order.total, 4280)
-    assert.equal(order.items[0].unitPrice, 118)
-    assert.equal(order.items[0].finishName, 'Natural Grey')
-    assert.equal(order.items[1].lineTotal, 1920)
+    assert.equal(order.total, 81200)
+    assert.equal(order.items[0].unitPrice, 255)
+    assert.equal(order.items[0].finishName, 'CEM II/A-L 42.5N')
+    assert.equal(order.items[1].lineTotal, 71000)
     assert.equal(order.customer.email, 'mona@example.com')
   })
 
-  it('charges standard freight below the threshold and priority surcharge', async () => {
+  it('charges standard delivery below the threshold and priority surcharge', async () => {
     const small = await request(app)
       .post('/api/orders')
-      .send(orderPayload({ items: [{ productId: 'bmc-02', finishId: 'basalt', quantity: 2 }] }))
+      .send(orderPayload({ items: [{ productId: 'agg-07', finishId: 'agg-20', quantity: 20 }] }))
       .expect(201)
-    assert.equal(small.body.order.subtotal, 148)
-    assert.equal(small.body.order.freight, 120)
-    assert.equal(small.body.order.total, 268)
+    // 20 x EGP 300 = EGP 6,000 -> EGP 900 standard delivery
+    assert.equal(small.body.order.subtotal, 6000)
+    assert.equal(small.body.order.freight, 900)
+    assert.equal(small.body.order.total, 6900)
 
     const priority = await request(app)
       .post('/api/orders')
       .send(
         orderPayload({
           deliveryMethod: 'priority',
-          items: [{ productId: 'bmc-02', finishId: 'basalt', quantity: 2 }],
+          items: [{ productId: 'agg-07', finishId: 'agg-20', quantity: 20 }],
         }),
       )
       .expect(201)
-    assert.equal(priority.body.order.freight, 240)
+    assert.equal(priority.body.order.freight, 1600)
+
+    const priorityLarge = await request(app)
+      .post('/api/orders')
+      .send(orderPayload({ deliveryMethod: 'priority' }))
+      .expect(201)
+    assert.equal(priorityLarge.body.order.freight, 1100)
 
     const collect = await request(app)
       .post('/api/orders')
       .send(
         orderPayload({
           deliveryMethod: 'collect',
-          items: [{ productId: 'bmc-02', finishId: 'basalt', quantity: 2 }],
+          items: [{ productId: 'agg-07', finishId: 'agg-20', quantity: 20 }],
         }),
       )
       .expect(201)
     assert.equal(collect.body.order.freight, 0)
   })
 
-  it('enforces minimum quantities and rejects unknown products or finishes', async () => {
+  it('enforces minimum quantities and rejects unknown products or options', async () => {
     const tooFew = await request(app)
       .post('/api/orders')
-      .send(orderPayload({ items: [{ productId: 'bfc-01', finishId: 'natural-grey', quantity: 3 }] }))
+      .send(orderPayload({ items: [{ productId: 'cem-01', finishId: 'cem-ii-a-l', quantity: 30 }] }))
       .expect(400)
     assert.equal(tooFew.body.code, 'minimum_quantity')
-    assert.match(tooFew.body.error, /minimum order of 10/)
+    assert.match(tooFew.body.error, /minimum order of 40/)
 
     const unknownProduct = await request(app)
       .post('/api/orders')
-      .send(orderPayload({ items: [{ productId: 'fake-99', finishId: 'honed', quantity: 10 }] }))
+      .send(orderPayload({ items: [{ productId: 'fake-99', finishId: 'agg-20', quantity: 20 }] }))
       .expect(400)
     assert.equal(unknownProduct.body.code, 'unknown_product')
 
     const unknownFinish = await request(app)
       .post('/api/orders')
-      .send(orderPayload({ items: [{ productId: 'bfc-01', finishId: 'neon-pink', quantity: 10 }] }))
+      .send(orderPayload({ items: [{ productId: 'cem-01', finishId: 'neon-pink', quantity: 40 }] }))
       .expect(400)
     assert.equal(unknownFinish.body.code, 'unknown_finish')
   })
 
-  it('rejects duplicate material + finish lines', async () => {
+  it('rejects duplicate material + option lines', async () => {
     const res = await request(app)
       .post('/api/orders')
       .send(
         orderPayload({
           items: [
-            { productId: 'bfc-01', finishId: 'natural-grey', quantity: 10 },
-            { productId: 'bfc-01', finishId: 'natural-grey', quantity: 12 },
+            { productId: 'cem-01', finishId: 'cem-ii-a-l', quantity: 40 },
+            { productId: 'cem-01', finishId: 'cem-ii-a-l', quantity: 45 },
           ],
         }),
       )
@@ -200,6 +209,12 @@ describe('orders', () => {
       .send(orderPayload({ paymentMethod: 'trade_credit', customer: { ...validCustomer, company: '' } }))
       .expect(400)
     assert.match(creditWithoutCompany.body.error, /company name is required/i)
+
+    const noPostcode = await request(app)
+      .post('/api/orders')
+      .send(orderPayload({ shipping: { ...validShipping, postalCode: '' } }))
+      .expect(201)
+    assert.equal(noPostcode.body.order.shipping.postalCode, '')
   })
 
   it('lets a customer look up an order only with the matching email', async () => {
@@ -223,30 +238,30 @@ describe('orders', () => {
 
 describe('sample requests', () => {
   const samplePayload = {
-    contact: { firstName: 'Omar', lastName: 'Fathy', email: 'omar@studio.example', phone: '', company: 'Studio Fathy' },
+    contact: { firstName: 'Omar', lastName: 'Fathy', email: 'omar@fathy.example', phone: '', company: 'Fathy Contracting' },
     shipping: validShipping,
-    projectNotes: 'Bathroom and lobby finishes',
+    projectNotes: 'Concrete for raft and columns',
     items: [
-      { productId: 'trv-04', finishId: 'honed' },
-      { productId: 'rdg-12', finishId: 'clear-reeded' },
+      { productId: 'cem-01', finishId: 'cem-ii-a-l' },
+      { productId: 'xps-13', finishId: 'xps-50' },
     ],
   }
 
-  it('creates a sample box with a reference', async () => {
+  it('creates a sample request with a reference', async () => {
     const res = await request(app).post('/api/samples').send(samplePayload).expect(201)
     assert.match(res.body.sampleRequest.reference, /^SMP-\d{6}-[A-Z2-9]{4}$/)
     assert.equal(res.body.sampleRequest.items.length, 2)
-    assert.equal(res.body.sampleRequest.items[0].name, 'Tidal Travertine')
+    assert.equal(res.body.sampleRequest.items[0].name, 'Portland Cement')
   })
 
-  it('rejects duplicate finishes and boxes with more than six finishes', async () => {
+  it('rejects duplicate options and boxes with more than six samples', async () => {
     const duplicate = await request(app)
       .post('/api/samples')
       .send({ ...samplePayload, items: [samplePayload.items[0], samplePayload.items[0]] })
       .expect(400)
     assert.equal(duplicate.body.code, 'validation_error')
 
-    const seven = Array.from({ length: 7 }, (_, i) => ({ productId: `id-${i}`, finishId: 'honed' }))
+    const seven = Array.from({ length: 7 }, (_, i) => ({ productId: `id-${i}`, finishId: 'xps-50' }))
     const tooMany = await request(app)
       .post('/api/samples')
       .send({ ...samplePayload, items: seven })
@@ -254,40 +269,41 @@ describe('sample requests', () => {
     assert.equal(tooMany.body.code, 'validation_error')
   })
 
-  it('rejects unavailable finishes', async () => {
+  it('rejects unavailable options', async () => {
     const res = await request(app)
       .post('/api/samples')
-      .send({ ...samplePayload, items: [{ productId: 'trv-04', finishId: 'polished' }] })
+      .send({ ...samplePayload, items: [{ productId: 'cem-01', finishId: 'neon-pink' }] })
       .expect(400)
     assert.equal(res.body.code, 'unknown_finish')
   })
 })
 
-describe('trade applications, newsletter and contact', () => {
-  it('stores a trade application', async () => {
+describe('contractor applications, newsletter and contact', () => {
+  it('stores a contractor account application', async () => {
     const res = await request(app)
       .post('/api/trade-applications')
       .send({
         firstName: 'Salma',
         lastName: 'Adel',
-        email: 'salma@practice.example',
+        email: 'salma@buildco.example',
         phone: '+201112223334',
-        practiceName: 'Practice Nine',
-        website: 'https://practicenine.example',
+        practiceName: 'Build Co Contracting',
+        website: 'https://buildco.example',
         country: 'Egypt',
-        role: 'Architect',
-        annualSpend: '$25k–$75k',
-        projectTypes: 'Residential, hospitality',
-        message: 'We specify stone and timber heavily.',
+        role: 'Main contractor',
+        annualSpend: 'EGP 2m–5m',
+        projectTypes: 'Residential, industrial',
+        message: 'We build concrete frames and need scheduled rebar and ready-mix deliveries.',
         acceptTerms: true,
       })
       .expect(201)
     const application = res.body.application
     assert.match(application.reference, /^TRD-\d{6}-[A-Z2-9]{4}$/)
     assert.equal(application.status, 'received')
+    assert.equal(application.practiceName, 'Build Co Contracting')
   })
 
-  it('validates trade applications', async () => {
+  it('validates contractor applications', async () => {
     const res = await request(app)
       .post('/api/trade-applications')
       .send({ firstName: 'A', email: 'bad', practiceName: 'X' })
@@ -310,7 +326,7 @@ describe('trade applications, newsletter and contact', () => {
         email: 'karim@example.com',
         company: 'Build Co',
         topic: 'Technical question',
-        message: 'Which adhesive do you recommend for the travertine on a heated screed?',
+        message: 'Which admixture do you recommend for CEM II/A-L in hot weather?',
       })
       .expect(201)
     assert.match(res.body.message.reference, /^MSG-\d{6}-[A-Z2-9]{4}$/)
@@ -323,7 +339,7 @@ describe('admin desk', () => {
   before(async () => {
     const res = await request(app)
       .post('/api/admin/login')
-      .send({ email: config.adminEmail, password: 'strata-admin-dev' })
+      .send({ email: config.adminEmail, password: 'alsalem-admin-dev' })
       .expect(200)
     token = res.body.token
   })
@@ -338,7 +354,7 @@ describe('admin desk', () => {
 
   it('summarises stored records', async () => {
     const res = await request(app).get('/api/admin/overview').set('Authorization', `Bearer ${token}`).expect(200)
-    assert.equal(res.body.stats.orders.total, 5)
+    assert.equal(res.body.stats.orders.total, 7)
     assert.ok(res.body.stats.orders.value > 0)
     assert.equal(res.body.stats.samples.total, 1)
     assert.equal(res.body.stats.tradeApplications.total, 1)
@@ -349,7 +365,7 @@ describe('admin desk', () => {
 
   it('lists records and updates workflow status', async () => {
     const orders = await request(app).get('/api/admin/orders').set('Authorization', `Bearer ${token}`).expect(200)
-    assert.equal(orders.body.total, 5)
+    assert.equal(orders.body.total, 7)
     const reference = orders.body.items[0].reference
 
     const patched = await request(app)
@@ -379,11 +395,12 @@ describe('admin desk', () => {
       .set('Authorization', `Bearer ${token}`)
       .expect(200)
     assert.match(res.headers['content-type'], /text\/csv/)
-    assert.match(res.headers['content-disposition'], /strata-orders-\d{4}-\d{2}-\d{2}\.csv/)
+    assert.match(res.headers['content-disposition'], /alsalem-orders-\d{4}-\d{2}-\d{2}\.csv/)
     const text: string = res.text
     assert.ok(text.startsWith('\uFEFFreference,status,createdAt'))
-    assert.match(text, /bfc-01/)
-    assert.equal(text.trim().split('\r\n').length, 1 + 7)
+    assert.match(text, /cem-01/)
+    // 7 orders -> 11 item rows (five single-line orders and four two-line orders)
+    assert.equal(text.trim().split('\r\n').length, 1 + 11)
   })
 
   it('404s unknown exports', async () => {

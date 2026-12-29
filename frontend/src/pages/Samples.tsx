@@ -55,8 +55,8 @@ export function Samples() {
     const finish = findFinish(product, finishId) ?? product.finishes[0]
     const outcome = addSample(product.id, finish.id)
     if (outcome === 'added') toast(`${product.name} — ${finish.name} added to your sample box.`)
-    else if (outcome === 'exists') toast('That finish is already in your sample box.')
-    else if (outcome === 'full') toast('Your sample box is full (six finishes). Remove one to add another.')
+    else if (outcome === 'exists') toast('That option is already in your sample box.')
+    else if (outcome === 'full') toast('Your sample box is full (six samples). Remove one to add another.')
   }
 
   const goToDelivery = () => {
@@ -125,11 +125,11 @@ export function Samples() {
               <Check size={26} strokeWidth={1.8} />
             </span>
             <p className="eyebrow">Sample box · {result.reference}</p>
-            <h1 className="display-md">Your sample box is on its way.</h1>
+            <h1 className="display-md">Your sample request is in.</h1>
             <p className="lead">
-              Thank you, {result.contact.firstName}. We’re hand-cutting {result.items.length}{' '}
-              {result.items.length === 1 ? 'finish' : 'finishes'} for {result.contact.company || 'you'} and will
-              dispatch them to {result.shipping.city}, {result.shipping.country} within two working days.
+              Thank you, {result.contact.firstName}. We’ll prepare {result.items.length}{' '}
+              {result.items.length === 1 ? 'sample' : 'samples'} for {result.contact.company || 'you'} and confirm
+              dispatch to {result.shipping.city}, {result.shipping.country} within two working days.
             </p>
 
             <ul className="success-items">
@@ -155,9 +155,15 @@ export function Samples() {
               <div>
                 <dt>Deliver to</dt>
                 <dd>
-                  {result.contact.firstName} {result.contact.lastName} · {result.shipping.addressLine1}
-                  {result.shipping.addressLine2 ? `, ${result.shipping.addressLine2}` : ''}, {result.shipping.city}{' '}
-                  {result.shipping.postalCode}, {result.shipping.country}
+                  {[
+                    `${result.contact.firstName} ${result.contact.lastName} · ${result.shipping.addressLine1}`,
+                    result.shipping.addressLine2,
+                    result.shipping.city,
+                    result.shipping.postalCode,
+                    result.shipping.country,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
                 </dd>
               </div>
               <div>
@@ -169,13 +175,13 @@ export function Samples() {
             {!apiEnabled && (
               <p className="mode-note">
                 Preview mode — the API isn’t connected, so this sample request has been saved in this browser only and
-                has not been sent to the workshop.
+                has not been sent to the trade desk.
               </p>
             )}
 
             <div className="success-panel__actions">
               <Link to="/materials" className="btn">
-                Back to the library <ArrowRight size={15} aria-hidden="true" />
+                Back to the catalogue <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <button type="button" className="btn btn--ghost" onClick={startAnother}>
                 Build another box
@@ -199,10 +205,11 @@ export function Samples() {
           </div>
           <div className="page-hero__aside">
             <p className="lead">
-              Touch and compare up to six finishes in your own light. Every sample is hand-cut in our Cairo workshop
-              and dispatched within two working days — complimentary, wherever you are building.
+              Compare up to six materials in your own hand and in your own light. Samples are prepared at our Shaq
+              El-Thoaban yard and dispatched within two working days — complimentary, wherever you are building in
+              Egypt.
             </p>
-            <p className="page-hero__meta">Up to 6 finishes · Complimentary · Dispatched in 2 working days</p>
+            <p className="page-hero__meta">Up to 6 samples · Complimentary · Dispatched in 2 working days</p>
           </div>
         </div>
       </section>
@@ -214,8 +221,8 @@ export function Samples() {
               <div className="step__head">
                 <span className="step__index">01</span>
                 <div>
-                  <h2 className="display-sm">Choose your finishes</h2>
-                  <p>Pick a finish for each material, then add it to your box. You can add several finishes of the same material.</p>
+                  <h2 className="display-sm">Choose your samples</h2>
+                  <p>Pick the grade or size for each material, then add it to your box. You can add more than one option of the same material.</p>
                 </div>
               </div>
 
@@ -244,7 +251,7 @@ export function Samples() {
                         <div className="sample-pick__controls">
                           <div className="select-wrap select-wrap--sm">
                             <select
-                              aria-label={`Finish for ${product.name}`}
+                              aria-label={`Option for ${product.name}`}
                               value={choice}
                               onChange={(event) =>
                                 setChoices((previous) => ({ ...previous, [product.id]: event.target.value }))
@@ -287,7 +294,7 @@ export function Samples() {
                 <span className="step__index">02</span>
                 <div>
                   <h2 className="display-sm">Where shall we send it?</h2>
-                  <p>Sample boxes travel by courier or post. Tell us a little about the project so we can pick the right cuts.</p>
+                  <p>Sample packs travel by courier across Egypt. Tell us a little about the site so we can pick the right pieces.</p>
                 </div>
               </div>
 
@@ -332,7 +339,7 @@ export function Samples() {
                     inputMode="tel"
                   />
                   <Field
-                    label="Practice or company"
+                    label="Company"
                     name="contact.company"
                     value={form.company}
                     onChange={(value) => update('company', value)}
@@ -348,7 +355,7 @@ export function Samples() {
                     onChange={(value) => update('addressLine1', value)}
                     error={errors['shipping.addressLine1']}
                     autoComplete="address-line1"
-                    placeholder="Street, building, apartment"
+                    placeholder="Street, building, district"
                     className="field--wide"
                   />
                   <Field
@@ -384,6 +391,7 @@ export function Samples() {
                     value={form.postalCode}
                     onChange={(value) => update('postalCode', value)}
                     error={errors['shipping.postalCode']}
+                    optional
                     autoComplete="postal-code"
                   />
                   <Field
@@ -402,7 +410,7 @@ export function Samples() {
                     error={errors.projectNotes}
                     optional
                     rows={4}
-                    placeholder="Where will the material be used? Interior or exterior? Any deadlines?"
+                    placeholder="Where will the material be used? What is the programme? Any delivery limits?"
                     className="field--wide"
                   />
                   <CheckboxField
@@ -413,7 +421,7 @@ export function Samples() {
                     className="field--wide"
                   >
                     The delivery details above are correct, and I understand samples are complimentary and limited to
-                    six finishes per box.
+                    six samples per box.
                   </CheckboxField>
                 </div>
                 <div className="form-actions">
@@ -423,7 +431,7 @@ export function Samples() {
                   </button>
                   <p className="form-actions__note">
                     {sampleCount === 0
-                      ? 'Add at least one finish above to request your box.'
+                      ? 'Add at least one sample above to request your box.'
                       : 'Complimentary · no payment needed · we reply only if something is unclear.'}
                   </p>
                 </div>
@@ -452,7 +460,7 @@ export function Samples() {
 
               {sampleLines.length === 0 ? (
                 <p className="sample-box__empty">
-                  Empty for now. Add finishes from the library and they’ll appear here, ready to request.
+                  Empty for now. Add samples from the catalogue and they’ll appear here, ready to request.
                 </p>
               ) : (
                 <ul className="sample-box__list">
@@ -484,7 +492,7 @@ export function Samples() {
               )}
 
               <p className="sample-box__note">
-                Complimentary · hand-cut in Cairo · dispatched within two working days.
+                Complimentary · prepared at our Shaq El-Thoaban yard · dispatched within two working days.
               </p>
               <button type="button" className="btn btn--full" onClick={goToDelivery} disabled={sampleLines.length === 0}>
                 Continue to delivery details <ArrowRight size={15} aria-hidden="true" />

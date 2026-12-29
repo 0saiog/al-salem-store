@@ -43,7 +43,7 @@ function address(errors: Errors, shipping: ShippingFields): void {
   optionalText(errors, 'shipping.addressLine2', shipping.addressLine2, 'Address line 2', 160)
   text(errors, 'shipping.city', shipping.city, 'City', 2, 80)
   optionalText(errors, 'shipping.region', shipping.region, 'Region', 80)
-  text(errors, 'shipping.postalCode', shipping.postalCode, 'Postal code', 2, 24)
+  optionalText(errors, 'shipping.postalCode', shipping.postalCode, 'Postal code', 24)
   text(errors, 'shipping.country', shipping.country, 'Country', 2, 60)
 }
 
@@ -87,7 +87,7 @@ export const emptyOrderForm: OrderFormState = {
   city: '',
   region: '',
   postalCode: '',
-  country: '',
+  country: 'Egypt',
   projectName: '',
   projectStage: '',
   notes: '',
@@ -95,11 +95,11 @@ export const emptyOrderForm: OrderFormState = {
 }
 
 export const ORDER_STAGES = [
-  'Concept design',
-  'Design development',
+  'Feasibility & design',
   'Tender / pricing',
-  'Construction',
-  'Fit-out',
+  'Substructure',
+  'Superstructure',
+  'Finishes & fit-out',
   'Not sure yet',
 ]
 
@@ -112,7 +112,7 @@ export function validateOrder(form: OrderFormState, itemCount: number): Errors {
   optionalText(errors, 'customer.company', form.company, 'Company', 120)
   optionalText(errors, 'customer.vatNumber', form.vatNumber, 'VAT number', 40)
   if (form.paymentMethod === 'trade_credit' && form.company.trim() === '') {
-    errors['customer.company'] = 'A practice or company name is required for trade credit.'
+    errors['customer.company'] = 'A company name is required for contractor credit.'
   }
   address(errors, form)
   optionalText(errors, 'project.name', form.projectName, 'Project name', 120)
@@ -144,7 +144,7 @@ export const emptySampleForm: SampleFormState = {
   city: '',
   region: '',
   postalCode: '',
-  country: '',
+  country: 'Egypt',
   projectNotes: '',
   acceptTerms: false,
 }
@@ -158,8 +158,8 @@ export function validateSample(form: SampleFormState, samples: { productId: stri
   optionalText(errors, 'contact.company', form.company, 'Company', 120)
   address(errors, form)
   optionalText(errors, 'projectNotes', form.projectNotes, 'Project notes', 1500)
-  if (samples.length === 0) errors.items = 'Choose at least one finish for your sample box.'
-  if (samples.length > 6) errors.items = 'Sample boxes are limited to six finishes.'
+  if (samples.length === 0) errors.items = 'Choose at least one grade for your sample box.'
+  if (samples.length > 6) errors.items = 'Sample boxes are limited to six grades.'
   if (!form.acceptTerms) errors.acceptTerms = 'Please confirm the delivery details are correct.'
   return errors
 }
@@ -186,7 +186,7 @@ export const emptyTradeForm: TradeFormState = {
   phone: '',
   practiceName: '',
   website: '',
-  country: '',
+  country: 'Egypt',
   role: '',
   annualSpend: '',
   projectTypes: '',
@@ -195,20 +195,21 @@ export const emptyTradeForm: TradeFormState = {
 }
 
 export const TRADE_ROLES = [
+  'Consultant engineer',
   'Architect',
-  'Interior designer',
-  'Developer',
   'Main contractor',
-  'Procurement / cost consultant',
+  'Subcontractor',
+  'Developer / owner',
+  'Procurement officer',
   'Other',
 ]
 
 export const SPEND_BANDS = [
-  'Under $10,000 per year',
-  '$10,000 – $25,000 per year',
-  '$25,000 – $75,000 per year',
-  '$75,000 – $150,000 per year',
-  'Over $150,000 per year',
+  'Under EGP 250,000 per year',
+  'EGP 250,000 – 750,000 per year',
+  'EGP 750,000 – 2 million per year',
+  'EGP 2 – 5 million per year',
+  'Over EGP 5 million per year',
 ]
 
 export function validateTrade(form: TradeFormState): Errors {
@@ -217,7 +218,7 @@ export function validateTrade(form: TradeFormState): Errors {
   text(errors, 'lastName', form.lastName, 'Last name', 1, 80)
   email(errors, 'email', form.email)
   phone(errors, 'phone', form.phone)
-  text(errors, 'practiceName', form.practiceName, 'Practice name', 2, 140)
+  text(errors, 'practiceName', form.practiceName, 'Company name', 2, 140)
   website(errors, 'website', form.website)
   text(errors, 'country', form.country, 'Country', 2, 60)
   text(errors, 'role', form.role, 'Role', 2, 80)
@@ -247,10 +248,10 @@ export const emptyContactForm: ContactFormState = {
 export const CONTACT_TOPICS = [
   'General enquiry',
   'Order or proforma invoice',
-  'Samples',
-  'Trade program',
+  'Stock & availability',
+  'Contractor account',
   'Technical & specification',
-  'Press',
+  'Delivery & logistics',
 ]
 
 export function validateContact(form: ContactFormState): Errors {

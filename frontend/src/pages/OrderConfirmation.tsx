@@ -7,16 +7,16 @@ import { usePageTitle } from '../lib/hooks'
 
 const NEXT_STEPS = [
   {
-    title: 'We check stock and lead times',
-    text: 'A person reviews every line against the workshop schedule and your delivery address.',
+    title: 'We check stock and delivery slots',
+    text: 'A person reviews every line against the yard and plant schedules and your delivery address.',
   },
   {
     title: 'You receive a proforma invoice',
-    text: 'Within one working day, with final freight, taxes and payment details.',
+    text: 'Within one working day, with final delivery, VAT and bank transfer details.',
   },
   {
-    title: 'Production begins',
-    text: 'On payment — or on approval for trade credit accounts — and we book the delivery date.',
+    title: 'Dispatch is scheduled',
+    text: 'On payment — or on approval for contractor accounts — and we confirm the delivery date in writing.',
   },
 ]
 
@@ -74,15 +74,15 @@ export function OrderConfirmation() {
             Thank you, <em>{order.customer.firstName}.</em>
           </h1>
           <p className="lead">
-            Your request is in. Our trade desk is checking stock, lead times and freight now — you’ll receive a
+            Your request is in. Our trade desk is checking stock, delivery slots and freight now — you’ll receive a
             proforma invoice within one working day. Nothing has been charged.
           </p>
         </header>
 
         {!apiEnabled && (
           <p className="mode-note mode-note--block">
-            Preview mode — this request was saved in this browser only and has not been transmitted to a trade desk.
-            Connect the STRATA API (<code>VITE_API_URL</code>) to deliver live requests.
+            Preview mode — this request was saved in this browser only and has not been transmitted to the trade desk.
+            Connect the Al-Salem Store API (<code>VITE_API_URL</code>) to deliver live requests.
           </p>
         )}
 
@@ -131,12 +131,12 @@ export function OrderConfirmation() {
                 <div className="confirm-totals__total">
                   <dt>Estimated total</dt>
                   <dd>
-                    {money(order.total)} <small>{order.currency}</small>
+                    {money(order.total)}
                   </dd>
                 </div>
               </dl>
               <p className="panel__note">
-                Freight is an estimate. Final freight, taxes and lead times are confirmed on your proforma invoice.
+                Delivery is an estimate. Final delivery, VAT and lead times are confirmed on your proforma invoice.
               </p>
             </div>
 
@@ -179,7 +179,7 @@ export function OrderConfirmation() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Ship to</dt>
+                  <dt>Deliver to</dt>
                   <dd>
                     {addressLines.map((line) => (
                       <span key={line}>

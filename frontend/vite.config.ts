@@ -2,10 +2,10 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // `VITE_BASE_PATH` lets the same source deploy under a sub-path
-// (GitHub Pages project site: /strata-materials/) or at the domain root.
+// (GitHub Pages project site: /al-salem-store/) or at the domain root.
 // Development uses "/"; production builds and `vite preview` default to the
 // repository sub-path so previews match what GitHub Pages will serve.
-const DEFAULT_BUILD_BASE = '/strata-materials/'
+const DEFAULT_BUILD_BASE = '/al-salem-store/'
 
 export default defineConfig(({ command, isPreview }) => {
   const fallback = command === 'build' || isPreview ? DEFAULT_BUILD_BASE : '/'

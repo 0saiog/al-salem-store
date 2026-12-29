@@ -6,7 +6,7 @@ import { QuantityStepper } from '../components/QuantityStepper'
 import { Reveal } from '../components/Reveal'
 import { useStore } from '../context/StoreContext'
 import { CATEGORY_BY_SLUG, PRODUCT_BY_SLUG, findFinish, relatedProducts } from '../data/products'
-import { asset, cx, money } from '../lib/format'
+import { asset, cx, minOrderLabel, money } from '../lib/format'
 import { usePageTitle } from '../lib/hooks'
 import { NotFound } from './NotFound'
 
@@ -36,12 +36,12 @@ export function ProductDetail() {
     {
       src: product.image,
       pos: product.imagePosition,
-      alt: `${product.name} in ${finish.name.toLowerCase()} finish`,
+      alt: `${product.name} — ${finish.name}`,
     },
     {
       src: product.altImage,
       pos: product.altPosition,
-      alt: `${product.name} shown at architectural scale`,
+      alt: `${product.name} — detail view`,
     },
   ]
   const activeImage = images[media] ?? images[0]
@@ -58,9 +58,9 @@ export function ProductDetail() {
       toast(`Added to your sample box — ${product.name}, ${finish.name}.`)
       openDrawer('samples')
     } else if (result === 'exists') {
-      toast('That finish is already in your sample box.')
+      toast('That option is already in your sample box.')
     } else if (result === 'full') {
-      toast('Your sample box is full (six finishes). Remove one before adding another.')
+      toast('Your sample box is full (six samples). Remove one before adding another.')
     }
   }
 
@@ -123,7 +123,7 @@ export function ProductDetail() {
             <div className="product-info">
               <p className="eyebrow">
                 {product.category} · {product.id.toUpperCase()}
-                {category ? ` · Collection ${category.index}` : ''}
+                {category ? ` · Family ${category.index}` : ''}
               </p>
               <h1 className="product-info__title">{product.name}</h1>
               <p className="product-info__tagline">{product.tagline}</p>
@@ -131,16 +131,16 @@ export function ProductDetail() {
               <div className="product-info__price">
                 <span className="product-info__amount">{money(product.price)}</span>
                 <span className="product-info__unit">
-                  per {product.unit} · minimum {product.minQty} {product.unit}
+                  per {product.unit} · minimum {minOrderLabel(product.minQty, product.unit)}
                 </span>
               </div>
 
               <div className="finish-picker">
                 <div className="finish-picker__head">
-                  <span className="field__label">Finish</span>
+                  <span className="field__label">Option</span>
                   <span className="finish-picker__selected">{finish.name}</span>
                 </div>
-                <div className="finish-picker__options" role="group" aria-label="Choose a finish">
+                <div className="finish-picker__options" role="group" aria-label="Choose an option">
                   {product.finishes.map((option) => (
                     <button
                       key={option.id}
@@ -195,15 +195,15 @@ export function ProductDetail() {
                 <li>
                   <Package size={18} aria-hidden="true" />
                   <div>
-                    <strong>Packed by project</strong>
-                    <span>Crated and labelled from our Cairo workshop.</span>
+                    <strong>Loaded by delivery date</strong>
+                    <span>Palletised, bundled and labelled at our Shaq El-Thoaban yard.</span>
                   </div>
                 </li>
                 <li>
                   <Check size={18} aria-hidden="true" />
                   <div>
                     <strong>Complimentary sample</strong>
-                    <span>This finish can be sent in your sample box.</span>
+                    <span>This option can be sent in your sample pack.</span>
                   </div>
                 </li>
               </ul>
@@ -249,9 +249,9 @@ export function ProductDetail() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Complete the scheme</p>
+              <p className="eyebrow">Complete the package</p>
               <h2 className="display-md">
-                Materials that sit well <em>alongside.</em>
+                Materials that go <em>with it on site.</em>
               </h2>
             </div>
             <Link to="/materials" className="text-link">

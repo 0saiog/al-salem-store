@@ -30,8 +30,8 @@ function makeRequireAdmin(config: AppConfig): RequestHandler {
     const token = header.slice('Bearer '.length).trim()
     try {
       const payload = jwt.verify(token, config.jwtSecret, {
-        issuer: 'strata-api',
-        audience: 'strata-admin',
+        issuer: 'alsalem-api',
+        audience: 'alsalem-admin',
       })
       if (
         typeof payload !== 'object' ||
@@ -137,8 +137,8 @@ export function createAdminRouter(
     }
     const token = jwt.sign({ role: 'admin', email: config.adminEmail }, config.jwtSecret, {
       expiresIn: config.jwtExpiresInSeconds,
-      issuer: 'strata-api',
-      audience: 'strata-admin',
+      issuer: 'alsalem-api',
+      audience: 'alsalem-admin',
     })
     res.json({
       token,
@@ -252,7 +252,7 @@ export function createAdminRouter(
       const orders = store.listOrders({ limit: 1_000_000, offset: 0 }).items
       sendCsv(
         res,
-        `strata-orders-${stamp}.csv`,
+        `alsalem-orders-${stamp}.csv`,
         [
           'reference',
           'status',
@@ -312,7 +312,7 @@ export function createAdminRouter(
         )
       sendCsv(
         res,
-        `strata-sample-requests-${stamp}.csv`,
+        `alsalem-sample-requests-${stamp}.csv`,
         [
           'reference',
           'status',
@@ -338,7 +338,7 @@ export function createAdminRouter(
       const rows = store.listTradeApplications({ limit: 1_000_000, offset: 0 }).items
       sendCsv(
         res,
-        `strata-trade-applications-${stamp}.csv`,
+        `alsalem-trade-applications-${stamp}.csv`,
         [
           'reference',
           'status',
@@ -364,7 +364,7 @@ export function createAdminRouter(
       const rows = store.listMessages({ limit: 1_000_000, offset: 0 }).items
       sendCsv(
         res,
-        `strata-messages-${stamp}.csv`,
+        `alsalem-messages-${stamp}.csv`,
         ['reference', 'status', 'createdAt', 'name', 'email', 'company', 'topic', 'message'],
         rows.map((row) => ({ ...row })),
       )
@@ -373,7 +373,7 @@ export function createAdminRouter(
 
     if (entity === 'subscribers') {
       const rows = store.listSubscribers(1_000_000)
-      sendCsv(res, `strata-subscribers-${stamp}.csv`, ['email', 'createdAt'], rows.map((row) => ({ ...row })))
+      sendCsv(res, `alsalem-subscribers-${stamp}.csv`, ['email', 'createdAt'], rows.map((row) => ({ ...row })))
       return
     }
 

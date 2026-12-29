@@ -22,10 +22,10 @@ export function Projects() {
           </div>
           <div className="page-hero__aside">
             <p className="lead">
-              A material only proves itself once it is built. A few recent projects where our stone, timber, metal and
-              glass do the quiet work — and the architects who specified them say it better than we can.
+              A material only proves itself once it is built. A few recent Egyptian projects where our cement, steel,
+              aggregate and finishes do the quiet work — and the engineers who built them say it better than we can.
             </p>
-            <p className="page-hero__meta">Portugal · Japan · United States · Egypt</p>
+            <p className="page-hero__meta">New Cairo · North Coast · 10th of Ramadan City · Zamalek</p>
           </div>
         </div>
       </section>
@@ -79,9 +79,9 @@ export function Projects() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">More from the archive</p>
+              <p className="eyebrow">More from site</p>
               <h2 className="display-md">
-                Built to be <em>lived in.</em>
+                Built to <em>last.</em>
               </h2>
             </div>
             <Link to="/materials" className="text-link">
@@ -133,21 +133,21 @@ export function Projects() {
       <section className="cta-band">
         <div className="container cta-band__inner">
           <div>
-            <p className="eyebrow eyebrow--light">Have a project in mind?</p>
+            <p className="eyebrow eyebrow--light">Have a project coming up?</p>
             <h2 className="display-md">
               Bring us your <em>drawings.</em>
             </h2>
             <p>
-              Trade account holders get trade pricing, a named materials advisor and priority production. Tell us what
-              you’re building.
+              Contractor account holders get volume pricing, a named materials engineer and scheduled loading slots.
+              Tell us what you’re building.
             </p>
           </div>
           <div className="cta-band__actions">
             <Link to="/trade" className="btn btn--light">
-              Apply to the trade program <ArrowRight size={16} aria-hidden="true" />
+              Apply for an account <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link to="/samples" className="btn btn--outline-light">
-              Order samples
+              Request samples
             </Link>
           </div>
         </div>

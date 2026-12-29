@@ -40,7 +40,7 @@ jobs:
         env:
           # Project site base path. Change if the repository is renamed or a
           # custom domain is configured (then use "/").
-          VITE_BASE_PATH: /strata-materials/
+          VITE_BASE_PATH: /al-salem-store/
           # Optional: set a repository variable named VITE_API_URL to point the
           # site at a hosted backend. Leave unset to run in preview mode.
           VITE_API_URL: ${{ vars.VITE_API_URL }}

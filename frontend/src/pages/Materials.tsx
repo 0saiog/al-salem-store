@@ -83,18 +83,19 @@ export function Materials() {
       <section className="page-hero">
         <div className="container page-hero__grid">
           <div>
-            <p className="eyebrow">The library</p>
+            <p className="eyebrow">The catalogue</p>
             <h1 className="display-xl page-hero__title">
               All <em>materials.</em>
             </h1>
           </div>
           <div className="page-hero__aside">
             <p className="lead">
-              Sixteen house materials, each finished by hand in our Cairo workshop. Filter by family, search by
-              finish or application, then add to your order or start with a sample.
+              Sixteen core materials for Egyptian construction — from bagged cement and rebar to masonry,
+              insulation and façade systems. Filter by family, search by grade or use, then add to your order
+              request or ask for a sample.
             </p>
             <p className="page-hero__meta">
-              {PRODUCTS.length} materials · {CATEGORIES.length} families · From {money(lowestPrice)} · Prices in USD
+              {PRODUCTS.length} materials · {CATEGORIES.length} families · From {money(lowestPrice)} · Prices in EGP
             </p>
           </div>
         </div>
@@ -130,7 +131,7 @@ export function Materials() {
               <span className="sr-only">Search materials</span>
               <input
                 type="search"
-                placeholder="Search by name, finish or application…"
+                placeholder="Search by name, grade or application…"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
@@ -172,10 +173,10 @@ export function Materials() {
           {filtered.length === 0 ? (
             <div className="empty-state">
               <p className="eyebrow">Nothing matches</p>
-              <h2 className="display-sm">Try a different finish, family or application.</h2>
+              <h2 className="display-sm">Try a different grade, family or application.</h2>
               <p>
-                Searches like “travertine”, “oak”, “bronze”, “glass” or “lobby” usually land somewhere. Or browse the
-                full library.
+                Searches like “cement”, “rebar”, “brick”, “XPS” or “roof” usually land somewhere. Or browse the full
+                catalogue.
               </p>
               <button type="button" className="btn" onClick={clearAll}>
                 Show all materials <ArrowRight size={15} aria-hidden="true" />
@@ -198,15 +199,15 @@ export function Materials() {
           <div>
             <p className="eyebrow eyebrow--light">Not sure yet?</p>
             <h2 className="display-md">
-              Hold the finishes <em>in your hand.</em>
+              Check the specification <em>before you commit.</em>
             </h2>
             <p>
-              Choose up to six finishes and we’ll hand-cut a sample box for you — complimentary, dispatched from our
-              workshop within two working days.
+              Choose up to six samples and we’ll prepare a sample pack for you — complimentary, dispatched from our
+              Shaq El-Thoaban yard within two working days.
             </p>
           </div>
           <Link to="/samples" className="btn btn--light">
-            Order a sample box <ArrowRight size={16} aria-hidden="true" />
+            Request a sample pack <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>

@@ -10,6 +10,7 @@ import {
 } from '../components/FormControls'
 import { QuantityStepper } from '../components/QuantityStepper'
 import { useStore } from '../context/StoreContext'
+import { FREE_FREIGHT_THRESHOLD } from '../data/products'
 import {
   apiEnabled,
   errorMessage,
@@ -38,14 +39,14 @@ const PAYMENT_OPTIONS: { value: PaymentMethod; label: string; text: string; tag:
   {
     value: 'invoice',
     label: 'Proforma invoice — bank transfer',
-    text: 'We email a proforma invoice with bank details. Production begins once payment clears.',
+    text: 'We email a proforma invoice with our bank details. Dispatch or production begins once payment clears.',
     tag: 'Most orders',
   },
   {
     value: 'trade_credit',
-    label: 'Trade credit — Net 30',
-    text: 'For approved trade accounts. Our desk confirms your account before production is released.',
-    tag: 'Approved practices',
+    label: 'Contractor credit — Net 30',
+    text: 'For approved contractor accounts. Our desk confirms your account before dispatch is released.',
+    tag: 'Approved accounts',
   },
 ]
 
@@ -77,19 +78,19 @@ export function Checkout() {
     {
       value: 'standard',
       label: 'Standard delivery',
-      text: '3–5 working days after confirmation, to your door or site.',
+      text: '3–5 working days after confirmation, across Greater Cairo, the Delta and Alexandria.',
       price: estimateFreight('standard', subtotal),
     },
     {
       value: 'priority',
-      label: 'Priority delivery',
-      text: '1–2 working days after confirmation, on the next available vehicle.',
+      label: 'Priority scheduled delivery',
+      text: '1–2 working days after confirmation, on the next available vehicle and booked to your pour or erection slot.',
       price: estimateFreight('priority', subtotal),
     },
     {
       value: 'collect',
-      label: 'Collect from the warehouse',
-      text: 'By appointment from Shaq El-Thoaban, Cairo. Bring your order reference.',
+      label: 'Collect from Shaq El-Thoaban yard',
+      text: 'By appointment from our yard in Shaq El-Thoaban, Cairo. Bring your order reference and a suitable vehicle.',
       price: 0,
     },
   ]
@@ -162,15 +163,15 @@ export function Checkout() {
               Your order is <em>empty.</em>
             </h1>
             <p>
-              Add materials in the finishes you want and they’ll be waiting here. Every line is priced from the
-              catalog, and nothing is charged online.
+              Add materials in the grade or size you need and they’ll be waiting here. Every line is priced from the
+              list, and nothing is charged online.
             </p>
             <div className="empty-state__actions">
               <Link to="/materials" className="btn">
-                Explore materials <ArrowRight size={15} aria-hidden="true" />
+                Explore the catalogue <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link to="/samples" className="btn btn--ghost">
-                Order samples instead
+                Request samples instead
               </Link>
             </div>
           </div>
@@ -190,8 +191,8 @@ export function Checkout() {
             </h1>
           </div>
           <p className="checkout-head__lead">
-            This is a request, not a payment. We check stock and lead times, then send a proforma invoice within one
-            working day. No card details are taken on this site.
+            This is a request, not a payment. We check stock and delivery slots, then send a proforma invoice within
+            one working day. No card details are taken on this site.
           </p>
         </header>
 
@@ -213,7 +214,7 @@ export function Checkout() {
                     aria-pressed={form.customerType === type}
                     onClick={() => update('customerType', type)}
                   >
-                    {type === 'practice' ? 'Practice / studio' : 'Private client'}
+                    {type === 'practice' ? 'Contractor / company' : 'Private client'}
                   </button>
                 ))}
               </div>
@@ -257,7 +258,7 @@ export function Checkout() {
                   inputMode="tel"
                 />
                 <Field
-                  label={form.customerType === 'practice' ? 'Practice / company' : 'Company'}
+                  label="Company name"
                   name="customer.company"
                   value={form.company}
                   onChange={(value) => update('company', value)}
@@ -272,6 +273,7 @@ export function Checkout() {
                   onChange={(value) => update('vatNumber', value)}
                   error={errors['customer.vatNumber']}
                   optional
+                  placeholder="Tax registration number, if registered"
                 />
               </div>
             </section>
@@ -289,7 +291,7 @@ export function Checkout() {
                   onChange={(value) => update('addressLine1', value)}
                   error={errors['shipping.addressLine1']}
                   autoComplete="address-line1"
-                  placeholder="Street, building, apartment"
+                  placeholder="Street, building, district"
                   className="field--wide"
                 />
                 <Field
@@ -325,6 +327,7 @@ export function Checkout() {
                   value={form.postalCode}
                   onChange={(value) => update('postalCode', value)}
                   error={errors['shipping.postalCode']}
+                  optional
                   autoComplete="postal-code"
                 />
                 <Field
@@ -368,8 +371,9 @@ export function Checkout() {
                 ))}
               </div>
               <p className="form-section__note">
-                Standard delivery is complimentary on orders over $1,500. Freight shown is an estimate; the final figure
-                is confirmed with your proforma invoice.
+                Standard delivery is complimentary on orders over {money(FREE_FREIGHT_THRESHOLD)}. Delivery shown is
+                an estimate; the final figure — including surcharges for Upper Egypt, Sinai or remote sites — is
+                confirmed with your proforma invoice.
               </p>
             </section>
 
@@ -402,8 +406,8 @@ export function Checkout() {
               </div>
               {form.paymentMethod === 'trade_credit' && (
                 <p className="form-section__note">
-                  Trade credit requires an approved trade account and a practice or company name. If you’re not yet
-                  approved, choose proforma invoice or <Link to="/trade">apply to the trade program</Link>.
+                  Contractor credit requires an approved account and a company name. If you’re not yet approved,
+                  choose proforma invoice or <Link to="/trade">apply for a contractor account</Link>.
                 </p>
               )}
             </section>
@@ -421,7 +425,7 @@ export function Checkout() {
                   onChange={(value) => update('projectName', value)}
                   error={errors['project.name']}
                   optional
-                  placeholder="e.g. Nile Pavilion"
+                  placeholder="e.g. Maadi Residence"
                 />
                 <SelectField
                   label="Project stage"
@@ -441,7 +445,7 @@ export function Checkout() {
                   error={errors['project.notes']}
                   optional
                   rows={4}
-                  placeholder="Delivery access, site dates, required documentation, custom cutting…"
+                  placeholder="Delivery access, pour dates, required test certificates, cutting or bending schedules…"
                   className="field--wide"
                 />
                 <CheckboxField
@@ -451,8 +455,9 @@ export function Checkout() {
                   error={errors.acceptTerms}
                   className="field--wide"
                 >
-                  I understand this is an order request. STRATA will confirm stock, lead time and freight before any
-                  payment is due, and final totals may be adjusted on the proforma invoice.
+                  I understand this is an order request. Al-Salem Store will confirm stock, lead time and delivery
+                  before any payment is due, and final totals, VAT and delivery charges may be adjusted on the
+                  proforma invoice.
                 </CheckboxField>
               </div>
             </section>
@@ -529,8 +534,8 @@ export function Checkout() {
               </div>
             </dl>
             <p className="order-summary__note">
-              Prices in USD. Freight is an estimate — final freight, taxes and lead times are confirmed on your
-              proforma invoice.
+              Prices in EGP, exclusive of VAT. Delivery is an estimate — final delivery, VAT and lead times are
+              confirmed on your proforma invoice.
             </p>
             {errors.items && (
               <p className="field__error" role="alert">

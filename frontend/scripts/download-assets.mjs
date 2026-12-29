@@ -1,5 +1,5 @@
 // Re-downloads the demo photography used by the storefront.
-// Sources: Unsplash (Unsplash License) and Pexels (Pexels License).
+// Source: Pexels (Pexels License) — https://www.pexels.com/license/
 // Usage: node scripts/download-assets.mjs
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -7,8 +7,6 @@ import { join } from 'node:path'
 const root = join(process.cwd(), 'public', 'images')
 await mkdir(root, { recursive: true })
 
-const unsplash = (id, w, h) =>
-  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&crop=entropy&q=80&fm=webp`
 const pexels = (id, w, h) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop&fm=webp`
 
@@ -17,63 +15,62 @@ const landscape = [1600, 1100]
 
 const assets = [
   // Hero
-  ['hero-brutalist.webp', unsplash('1784407089139-0ea7d4c10c0d', 2200, 1500)],
+  ['hero-site.webp', pexels(15532135, 2200, 1500)],
 
   // Category tiles
-  ['cat-concrete.webp', unsplash('1787228770216-669baf984e87', 1400, 900)],
-  ['cat-stone.webp', unsplash('1789659529658-4ceaf4777f72', 1400, 900)],
-  ['cat-timber.webp', unsplash('1794671602268-5e408d0b937c', 1400, 900)],
-  ['cat-metal.webp', pexels('2038438', 1400, 900)],
-  ['cat-glass.webp', unsplash('1780369088540-e74ded48209e', 1400, 900)],
-  ['cat-facades.webp', unsplash('1761461535420-3c7fa9f379d0', 1400, 900)],
+  ['cat-cement.webp', pexels(37121348, 1400, 900)],
+  ['cat-steel.webp', pexels(36003987, 1400, 900)],
+  ['cat-aggregates.webp', pexels(16466053, 1400, 900)],
+  ['cat-masonry.webp', pexels(33160441, 1400, 900)],
+  ['cat-insulation.webp', pexels(5511085, 1400, 900)],
+  ['cat-finishes.webp', pexels(17334586, 1400, 900)],
 
   // Product imagery — primary (4:5)
-  ['p-board-formed-concrete.webp', unsplash('1787228770216-669baf984e87', ...portrait)],
-  ['p-basalt-microcement.webp', unsplash('1635284305301-e485d088bf94', ...portrait)],
-  ['p-roman-lime-plaster.webp', unsplash('1785850564762-e046c16fbcf9', ...portrait)],
-  ['p-tidal-travertine.webp', unsplash('1789659529658-4ceaf4777f72', ...portrait)],
-  ['p-verde-alpi-marble.webp', pexels('4705929', ...portrait)],
-  ['p-sienna-limestone.webp', unsplash('1779620507270-166dc1aced26', ...portrait)],
-  ['p-fumed-oak-cladding.webp', unsplash('1675528030748-d463ab87e8d5', ...portrait)],
-  ['p-silver-larch-rainscreen.webp', unsplash('1648212947347-0703c653e06a', ...portrait)],
-  ['p-acoustic-walnut-slat.webp', unsplash('1761773851037-d87ad6511baa', ...portrait)],
-  ['p-blackened-steel.webp', unsplash('1585314062340-f1a5a7c9328d', ...portrait)],
-  ['p-patinated-bronze.webp', pexels('7605492', ...portrait)],
-  ['p-reeded-glass.webp', unsplash('1759036506873-9943261d4c55', ...portrait)],
-  ['p-seeded-glass-block.webp', pexels('5512664', ...portrait)],
-  ['p-terracotta-baguette.webp', unsplash('1761461535420-3c7fa9f379d0', ...portrait)],
-  ['p-perforated-aluminium.webp', pexels('18354699', ...portrait)],
-  ['p-fibre-cement-rainscreen.webp', pexels('34247761', ...portrait)],
+  ['p-portland-cement.webp', pexels(29817952, ...portrait)],
+  ['p-ready-mix-concrete.webp', pexels(37121406, ...portrait)],
+  ['p-repair-mortar.webp', pexels(38561968, ...portrait)],
+  ['p-deformed-rebar.webp', pexels(5623179, ...portrait)],
+  ['p-reinforcement-mesh.webp', pexels(36398160, ...portrait)],
+  ['p-steel-sections.webp', pexels(36003978, ...portrait)],
+  ['p-limestone-aggregate.webp', pexels(10921738, ...portrait)],
+  ['p-washed-sand.webp', pexels(38862399, ...portrait)],
+  ['p-base-course.webp', pexels(7690440, ...portrait)],
+  ['p-red-clay-brick.webp', pexels(14484353, ...portrait)],
+  ['p-aac-block.webp', pexels(15360457, ...portrait)],
+  ['p-interlocking-pavers.webp', pexels(7441901, ...portrait)],
+  ['p-xps-insulation.webp', pexels(5511085, ...portrait)],
+  ['p-waterproofing-membrane.webp', pexels(39238328, ...portrait)],
+  ['p-porcelain-facade-tile.webp', pexels(7078239, ...portrait)],
+  ['p-fibre-cement-board.webp', pexels(9458996, ...portrait)],
 
   // Product imagery — secondary (4:5)
-  ['alt-board-formed-concrete.webp', unsplash('1579492450119-80542d516179', ...portrait)],
-  ['alt-basalt-microcement.webp', unsplash('1604233193955-0785a88e4d9c', ...portrait)],
-  ['alt-roman-lime-plaster.webp', unsplash('1604147706283-d7119b5b822c', ...portrait)],
-  ['alt-tidal-travertine.webp', unsplash('1788204997096-e47f1ca20e4b', ...portrait)],
-  ['alt-verde-alpi-marble.webp', unsplash('1789815980512-5ff804bd31ba', ...portrait)],
-  ['alt-sienna-limestone.webp', unsplash('1652792701770-6ce1f2cea1ea', ...portrait)],
-  ['alt-fumed-oak-cladding.webp', unsplash('1783108808845-0cbb1f0ef661', ...portrait)],
-  ['alt-silver-larch-rainscreen.webp', unsplash('1785709647217-74cd405f33e4', ...portrait)],
-  ['alt-acoustic-walnut-slat.webp', unsplash('1794671602268-5e408d0b937c', ...portrait)],
-  ['alt-blackened-steel.webp', pexels('17709770', ...portrait)],
-  ['alt-patinated-bronze.webp', pexels('30484971', ...portrait)],
-  ['alt-reeded-glass.webp', unsplash('1747301136652-63964ac1fd95', ...portrait)],
-  ['alt-seeded-glass-block.webp', pexels('11161278', ...portrait)],
-  ['alt-terracotta-baguette.webp', unsplash('1786626520648-7585b409dc39', ...portrait)],
-  ['alt-perforated-aluminium.webp', pexels('2038438', ...portrait)],
-  ['alt-fibre-cement-rainscreen.webp', unsplash('1775305381837-4d30617eeb7c', ...portrait)],
+  ['alt-portland-cement.webp', pexels(29519165, ...portrait)],
+  ['alt-ready-mix-concrete.webp', pexels(12519386, ...portrait)],
+  ['alt-repair-mortar.webp', pexels(38561969, ...portrait)],
+  ['alt-deformed-rebar.webp', pexels(36815365, ...portrait)],
+  ['alt-reinforcement-mesh.webp', pexels(36398139, ...portrait)],
+  ['alt-steel-sections.webp', pexels(36003962, ...portrait)],
+  ['alt-limestone-aggregate.webp', pexels(414765, ...portrait)],
+  ['alt-washed-sand.webp', pexels(4888564, ...portrait)],
+  ['alt-base-course.webp', pexels(27986719, ...portrait)],
+  ['alt-red-clay-brick.webp', pexels(33160441, ...portrait)],
+  ['alt-aac-block.webp', pexels(11341077, ...portrait)],
+  ['alt-interlocking-pavers.webp', pexels(15360454, ...portrait)],
+  ['alt-xps-insulation.webp', pexels(38749883, ...portrait)],
+  ['alt-waterproofing-membrane.webp', pexels(40720613, ...portrait)],
+  ['alt-porcelain-facade-tile.webp', pexels(7078634, ...portrait)],
+  ['alt-fibre-cement-board.webp', pexels(27728635, ...portrait)],
 
   // Editorial / projects
-  ['project-hero.webp', unsplash('1785709647217-74cd405f33e4', ...landscape)],
-  ['project-casa-atlantica.webp', unsplash('1783108808845-0cbb1f0ef661', ...landscape)],
-  ['project-koya-house.webp', unsplash('1788440890075-8bc3ae9e31d6', ...landscape)],
-  ['project-mesa-house.webp', unsplash('1600585154340-be6161a56a0c', ...landscape)],
-  ['project-salon-verde.webp', unsplash('1600585154526-990dced4db0d', ...landscape)],
-  ['trade-hero.webp', unsplash('1600607687920-4e2a09cf159d', ...landscape)],
+  ['project-nile-quarter.webp', pexels(34188660, ...landscape)],
+  ['project-sahel-villas.webp', pexels(35372560, ...landscape)],
+  ['project-ramadan-hub.webp', pexels(34111837, ...landscape)],
+  ['project-zamalek-club.webp', pexels(38539357, ...landscape)],
+  ['trade-hero.webp', pexels(37121403, ...landscape)],
 ]
 
 async function download([file, url]) {
-  const res = await fetch(url, { redirect: 'follow' })
+  const res = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0' } })
   if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`)
   const type = res.headers.get('content-type') ?? ''
   if (!type.startsWith('image/')) throw new Error(`${file}: unexpected ${type}`)

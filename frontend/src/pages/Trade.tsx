@@ -31,7 +31,7 @@ import {
 } from '../lib/validation'
 
 export function Trade() {
-  usePageTitle('Trade program')
+  usePageTitle('Contractor accounts')
   const [form, setForm] = useState<TradeFormState>(emptyTradeForm)
   const [errors, setErrors] = useState<Errors>({})
   const [formError, setFormError] = useState('')
@@ -85,26 +85,26 @@ export function Trade() {
       <section className="trade-hero">
         <div className="container trade-hero__grid">
           <div className="trade-hero__panel">
-            <p className="eyebrow eyebrow--light">Trade program</p>
+            <p className="eyebrow eyebrow--light">Contractor accounts</p>
             <h1 className="display-xl">
-              For practices that <em>specify.</em>
+              For companies that <em>build.</em>
             </h1>
             <p className="lead">
-              Trade pricing, priority production and a named materials advisor — for architects, designers, developers
-              and contractors who specify STRATA again and again.
+              Volume pricing, scheduled loading slots and a named materials engineer — for contractors, developers, consultants
+              and subcontractors who buy building materials again and again.
             </p>
             <div className="trade-hero__actions">
               <a href="#apply" className="btn btn--light">
-                Apply to the program <ArrowRight size={16} aria-hidden="true" />
+                Apply for an account <ArrowRight size={16} aria-hidden="true" />
               </a>
               <Link to="/samples" className="btn btn--outline-light">
-                Order samples
+                Request samples
               </Link>
             </div>
             <dl className="trade-hero__facts">
               <div>
-                <dt>8–20%</dt>
-                <dd>Trade pricing off list</dd>
+                <dt>5–15%</dt>
+                <dd>Contractor pricing off list</dd>
               </div>
               <div>
                 <dt>24 hrs</dt>
@@ -119,7 +119,7 @@ export function Trade() {
           <div className="trade-hero__media">
             <img
               src={asset('trade-hero.webp')}
-              alt="Interior lined with timber slats and board-formed concrete stairs"
+              alt="Site team watching a concrete pour from a mixer truck on an Egyptian construction site"
               width={1600}
               height={1100}
             />
@@ -131,9 +131,9 @@ export function Trade() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Why practices join</p>
+              <p className="eyebrow">Why companies join</p>
               <h2 className="display-md">
-                Your projects, with a materials team <em>behind them.</em>
+                Your sites, with a materials team <em>behind them.</em>
               </h2>
             </div>
           </div>
@@ -154,11 +154,11 @@ export function Trade() {
           <div className="trade-apply__aside">
             <p className="eyebrow">The application</p>
             <h2 className="display-md">
-              Three steps to <em>trade pricing.</em>
+              Three steps to <em>account pricing.</em>
             </h2>
             <p className="lead">
-              Membership is free for practices that specify materials regularly. Every application is read by a person
-              — usually answered within one working day.
+              Membership is free for companies that buy building materials regularly. Every application is read by a
+              person — usually answered within one working day.
             </p>
             <ol className="trade-steps">
               {TRADE_STEPS.map((step) => (
@@ -174,7 +174,7 @@ export function Trade() {
             <div className="trade-apply__contact">
               <p className="field__label">Prefer to talk first?</p>
               <p>
-                Email <a href="mailto:trade@strata.supply">trade@strata.supply</a> or use the{' '}
+                Email <a href="mailto:trade@alsalem.store">trade@alsalem.store</a> or use the{' '}
                 <Link to="/contact">contact form</Link>. We reply Sunday to Thursday, 09:00–17:00 EET.
               </p>
             </div>
@@ -186,7 +186,7 @@ export function Trade() {
                 <span className="success-panel__icon" aria-hidden="true">
                   <Check size={26} strokeWidth={1.8} />
                 </span>
-                <p className="eyebrow">Trade program</p>
+                <p className="eyebrow">Contractor account</p>
                 <h3 className="display-sm">Application received.</h3>
                 <p className="lead">
                   Thank you, {result.firstName}. Your application for {result.practiceName} is with the trade desk —
@@ -198,7 +198,7 @@ export function Trade() {
                     <dd>{result.reference}</dd>
                   </div>
                   <div>
-                    <dt>Practice</dt>
+                    <dt>Company</dt>
                     <dd>{result.practiceName}</dd>
                   </div>
                   <div>
@@ -217,7 +217,7 @@ export function Trade() {
                 )}
                 <div className="success-panel__actions">
                   <Link to="/materials" className="btn">
-                    Browse materials <ArrowRight size={15} aria-hidden="true" />
+                    Browse the catalogue <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                   <button type="button" className="btn btn--ghost" onClick={reset}>
                     Submit another application
@@ -228,7 +228,7 @@ export function Trade() {
               <form onSubmit={handleSubmit} noValidate>
                 <div className="form-card__head">
                   <p className="eyebrow">Application form</p>
-                  <h3 className="display-sm">Tell us about your practice.</h3>
+                  <h3 className="display-sm">Tell us about your company.</h3>
                 </div>
                 {formError && <FormAlert>{formError}</FormAlert>}
                 <div className="form-grid">
@@ -270,7 +270,7 @@ export function Trade() {
                     inputMode="tel"
                   />
                   <Field
-                    label="Practice name"
+                    label="Company name"
                     name="practiceName"
                     value={form.practiceName}
                     onChange={(value) => update('practiceName', value)}
@@ -322,7 +322,7 @@ export function Trade() {
                     onChange={(value) => update('projectTypes', value)}
                     error={errors.projectTypes}
                     optional
-                    placeholder="Residential, hospitality, cultural…"
+                    placeholder="Residential, industrial, infrastructure…"
                     className="field--wide"
                   />
                   <TextAreaField
@@ -333,7 +333,7 @@ export function Trade() {
                     error={errors.message}
                     optional
                     rows={4}
-                    placeholder="Current projects, specification needs or questions…"
+                    placeholder="Current projects, material schedules or questions…"
                     className="field--wide"
                   />
                   <CheckboxField
@@ -343,8 +343,8 @@ export function Trade() {
                     error={errors.acceptTerms}
                     className="field--wide"
                   >
-                    I confirm the details above are correct and agree to be contacted by the STRATA trade desk about
-                    this application.
+                    I confirm the details above are correct and agree to be contacted by the Al-Salem Store trade
+                    desk about this application.
                   </CheckboxField>
                 </div>
                 <div className="form-actions">

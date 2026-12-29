@@ -1,6 +1,6 @@
-# STRATA — Storefront (`frontend`)
+# Al-Salem Store — Storefront (`frontend`)
 
-React 19 + TypeScript + Vite 8 single-page storefront. Plain modular CSS, no UI framework. Deployed to GitHub Pages as a static preview, or connected to the `backend` API for live orders.
+React 19 + TypeScript + Vite 8 single-page storefront for Al-Salem Store, an Egyptian building-materials supplier. Plain modular CSS, no UI framework. Deployed to GitHub Pages as a static preview, or connected to the `backend` API for live requests.
 
 ## Scripts
 
@@ -8,7 +8,7 @@ React 19 + TypeScript + Vite 8 single-page storefront. Plain modular CSS, no UI 
 | --- | --- |
 | `npm run dev` | Vite dev server on `http://localhost:5173/` (base `/`) |
 | `npm run build` | `tsc -b` + `vite build` + `node scripts/postbuild.mjs` (outputs `dist/` with `404.html` SPA fallback and `.nojekyll`) |
-| `npm run preview` | Serves `dist/` at `http://localhost:4173/strata-materials/` |
+| `npm run preview` | Serves `dist/` at `http://localhost:4173/al-salem-store/` |
 | `npm run lint` | oxlint |
 | `npm run typecheck` | `tsc -b --pretty false` |
 
@@ -18,8 +18,8 @@ Copy `.env.example` to `.env.local` and adjust:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_API_URL` | *(empty)* | Origin of the STRATA API, e.g. `http://localhost:4000`. **Empty = preview mode**: forms validate, price and persist to `localStorage`, and the UI labels this clearly. Set = requests go to `${VITE_API_URL}/api/...` and `/admin` signs in to the live desk. |
-| `VITE_BASE_PATH` | `/strata-materials/` for builds and preview, `/` for dev | Sub-path the site is served from. Change it for a custom domain or a differently named repository. |
+| `VITE_API_URL` | *(empty)* | Origin of the Al-Salem API, e.g. `http://localhost:4000`. **Empty = preview mode**: forms validate, price and persist to `localStorage`, and the UI labels this clearly. Set = requests go to `${VITE_API_URL}/api/...` and `/admin` signs in to the live desk. |
+| `VITE_BASE_PATH` | `/al-salem-store/` for builds and preview, `/` for dev | Sub-path the site is served from. Change it for a custom domain or a differently named repository. |
 
 ## Architecture
 
@@ -28,12 +28,12 @@ src/
 ├─ main.tsx                 fonts + styles + <App/>
 ├─ App.tsx                  BrowserRouter (basename = import.meta.env.BASE_URL) and routes
 ├─ data/
-│  ├─ products.ts           16 products, finishes, categories, freight helpers, MAX_SAMPLES
-│  └─ content.ts            projects, process steps, trade benefits/steps, FAQs, stats
+│  ├─ products.ts           16 products (3 options each), 6 families, EGP prices, freight helpers, MAX_SAMPLES
+│  └─ content.ts            Egyptian projects, process steps, contractor benefits/steps, FAQs, stats
 ├─ lib/
 │  ├─ api.ts                DTOs + every request helper; switches between fetch() and localStorage
 │  ├─ validation.ts         shared form validators and state shapes
-│  ├─ format.ts             money, asset() URL helper, status labels, cx()
+│  ├─ format.ts             EGP money(), asset() URL helper, status labels, minOrderLabel(), cx()
 │  └─ hooks.ts              usePageTitle, useLockBodyScroll, useEscape
 ├─ context/StoreContext.tsx cart, sample box, drawer/search/menu state, toasts, persistence
 ├─ components/              Header, Footer, CartDrawer, SearchOverlay, ProductCard,
@@ -46,19 +46,19 @@ src/
 
 ### Preview mode vs live mode
 
-`lib/api.ts` exposes one function per operation (`submitOrder`, `lookupOrder`, `submitSampleRequest`, `submitTradeApplication`, `submitContactMessage`, `subscribeNewsletter`, admin helpers). When `apiEnabled` is false the public helpers generate a reference, store the record under `STORAGE` keys in `localStorage` and return a DTO shaped exactly like the API response, so pages need no branching. The admin helpers (login, dashboard, status updates, CSV export) require the API; `/admin` shows step-by-step setup instructions in preview mode.
+`lib/api.ts` exposes one function per operation (`submitOrder`, `lookupOrder`, `submitSampleRequest`, `submitTradeApplication`, `submitContactMessage`, `subscribeNewsletter`, admin helpers). When `apiEnabled` is false the public helpers generate a reference, store the record under `alsalem:*` `localStorage` keys and return a DTO shaped exactly like the API response, so pages need no branching. The admin helpers (login, dashboard, status updates, CSV export) require the API; `/admin` shows setup instructions in preview mode.
 
-References look like `STR-261228-AB12` (orders), `SMP-…` (samples), `TRD-…` (trade applications) and `MSG-…` (messages).
+References look like `ALS-261229-AB12` (orders), `SMP-…` (samples), `TRD-…` (contractor applications) and `MSG-…` (messages).
 
-### Pricing & freight
+### Pricing & delivery
 
-Prices live in `src/data/products.ts` in **cents** (`price`, `minQty`, `unit`, `finishes[]`). Freight (mirrored on the server):
+Prices live in `src/data/products.ts` in **whole Egyptian pounds** (`price`, `minQty`, `unit`, `finishes[]`), displayed with `Intl.NumberFormat('en-EG', { style: 'currency', currency: 'EGP' })`. Delivery (mirrored on the server in piasters):
 
-- Standard: **$120**, complimentary at subtotal ≥ **$1,500**
-- Priority: **$240** below $1,500, **$140** at or above
-- Collect from the Cairo warehouse: $0
+- Standard: **EGP 900**, complimentary at subtotal ≥ **EGP 30,000**
+- Priority scheduled: **EGP 1,600** below EGP 30,000, **EGP 1,100** at or above
+- Collect from the Shaq El-Thoaban yard: EGP 0
 
-The backend re-prices every order from `backend/src/catalog.ts`; if you edit the catalog, update both files.
+The backend re-prices every order from `backend/src/catalog.ts`; if you edit the catalogue, update both files.
 
 ### Design system
 
@@ -71,13 +71,13 @@ The backend re-prices every order from `backend/src/catalog.ts`; if you edit the
 
 | Path | Page |
 | --- | --- |
-| `/` | Home (hero, stats, manifesto, categories, featured materials, process, project feature, trade banner) |
-| `/materials`, `/materials?category=…&collection=…` | Catalog with filters, search, sort |
-| `/materials/:slug` | Product detail |
-| `/collections` | The six collections with palettes and material lists |
-| `/projects` | Project archive |
-| `/trade` | Trade program + application form (`#apply`) |
-| `/samples` | Sample box builder (`Samples.tsx`) |
+| `/` | Home (hero, stats, manifesto, families, core lines, process, project feature, contractor banner) |
+| `/materials`, `/materials?category=…` | Catalogue with family filters, search, sort |
+| `/materials/:slug` | Product detail (e.g. `/materials/portland-cement`, `/materials/deformed-rebar`) |
+| `/collections` | The six material families with key tones and product lists (nav label "Families") |
+| `/projects` | Egyptian project references |
+| `/trade` | Contractor accounts + application form (`#apply`) |
+| `/samples` | Sample box builder |
 | `/checkout` → `/checkout/confirmation` | Order request → printable confirmation (state passed via router; last order cached for reference) |
 | `/track` | Look up an order request by reference + email (`?ref=…` pre-fills) |
 | `/contact` | Contact form + FAQ (`#faq`) |
@@ -88,11 +88,12 @@ On GitHub Pages, `dist/404.html` is a copy of `index.html`; unknown paths load t
 
 ## Assets
 
-- `public/images/*.webp` — 45 photographs downloaded by `node scripts/download-assets.mjs` from Unsplash and Pexels (free licences). Running the script overwrites the images; check the licences before commercial reuse.
-- `public/favicon.svg` — STRATA mark (three sandstone bars with an oxide base line).
+- `public/images/*.webp` — 44 photographs downloaded by `node scripts/download-assets.mjs` from Pexels (Pexels licence). Running the script overwrites the images; check the licence before commercial reuse.
+- `public/favicon.svg` — Al-Salem mark (stacked bars with an oxide middle line).
 - Fonts are bundled by Vite from `@fontsource` packages.
 
 ## Known preview-mode notes
 
 - Orders, samples, applications, messages and newsletter subscriptions made on the static site exist only in the visitor's browser and are never transmitted.
 - `/checkout/confirmation` uses router state; a hard refresh falls back to the cached last order or an empty state with a link to tracking.
+- Contact details (`trade@alsalem.store`, Shaq El-Thoaban yard, opening hours), prices and projects are demo placeholders pending real business details.

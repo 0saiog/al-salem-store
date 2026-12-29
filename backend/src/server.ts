@@ -9,7 +9,7 @@ const store = new DataStore(db)
 const app = createApp({ config, store })
 
 const server = app.listen(config.port, config.host, () => {
-  console.log(`STRATA API listening on http://${config.host}:${config.port} (${config.env})`)
+  console.log(`Al-Salem Store API listening on http://${config.host}:${config.port} (${config.env})`)
   console.log(`Database: ${config.databasePath}`)
   console.log(
     config.resendApiKey && config.notificationEmail

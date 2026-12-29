@@ -43,7 +43,7 @@ export const addressSchema = z.object({
   addressLine2: optionalText(160),
   city: requiredText('City', 2, 80),
   region: optionalText(80),
-  postalCode: requiredText('Postal code', 2, 24),
+  postalCode: optionalText(24),
   country: requiredText('Country', 2, 60),
 })
 
@@ -77,7 +77,7 @@ export const orderSchema = z
       .array(
         z.object({
           productId: requiredText('Product', 1, 60),
-          finishId: requiredText('Finish', 1, 80),
+          finishId: requiredText('Option', 1, 80),
           quantity: z
             .number({ error: 'Quantity is required' })
             .int('Quantity must be a whole number')
@@ -94,7 +94,7 @@ export const orderSchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['customer', 'company'],
-        message: 'A practice or company name is required for trade credit',
+        message: 'A company name is required for contractor credit',
       })
     }
   })
@@ -113,14 +113,14 @@ export const sampleRequestSchema = z.object({
     .array(
       z.object({
         productId: requiredText('Product', 1, 60),
-        finishId: requiredText('Finish', 1, 80),
+        finishId: requiredText('Option', 1, 80),
       }),
     )
     .min(1, 'Choose at least one sample')
-    .max(6, 'Sample boxes are limited to six finishes')
+    .max(6, 'Sample boxes are limited to six samples')
     .refine(
       (items) => new Set(items.map((item) => `${item.productId}:${item.finishId}`)).size === items.length,
-      'Each finish can only be added once',
+      'Each option can only be added once',
     ),
   acceptTerms: z.boolean().optional().default(true),
 })
@@ -130,7 +130,7 @@ export const tradeApplicationSchema = z.object({
   lastName: requiredText('Last name', 1, 80),
   email: emailSchema,
   phone: optionalPhone,
-  practiceName: requiredText('Practice name', 2, 140),
+  practiceName: requiredText('Company name', 2, 140),
   website: optionalWebsite,
   country: requiredText('Country', 2, 60),
   role: requiredText('Role', 2, 80),

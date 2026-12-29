@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 export function usePageTitle(title: string): void {
   useEffect(() => {
-    document.title = title ? `${title} — STRATA` : 'STRATA — Architectural Materials'
+    document.title = title ? `${title} - Al-Salem Store` : 'Al-Salem Store - Egyptian Building Materials'
   }, [title])
 }
 

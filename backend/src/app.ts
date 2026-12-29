@@ -87,7 +87,7 @@ export function createApp({ config, store, notifier = createNotifier(config) }: 
   app.get('/api/health', (_req, res) => {
     res.json({
       ok: true,
-      service: 'strata-materials-api',
+      service: 'al-salem-store-api',
       emailNotifications: notifier.configured,
       time: new Date().toISOString(),
     })
@@ -99,7 +99,7 @@ export function createApp({ config, store, notifier = createNotifier(config) }: 
 
   app.get('/', (_req, res) => {
     res.json({
-      name: 'STRATA Materials API',
+      name: 'Al-Salem Store API',
       health: '/api/health',
       catalog: '/api/catalog',
       admin: '/api/admin',

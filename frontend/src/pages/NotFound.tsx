@@ -9,10 +9,10 @@ export function NotFound() {
       <div className="container not-found__inner">
         <p className="eyebrow">Error 404</p>
         <h1 className="display-xl">
-          This page has been <em>decommissioned.</em>
+          This page isn’t <em>in the catalogue.</em>
         </h1>
         <p className="lead">
-          The material may have moved, or the link was mistyped. Everything in the library is one click away.
+          The page may have moved, or the link was mistyped. Everything in the catalogue is one click away.
         </p>
         <div className="not-found__actions">
           <Link to="/" className="btn">

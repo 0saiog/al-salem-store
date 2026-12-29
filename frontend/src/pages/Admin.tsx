@@ -22,7 +22,7 @@ type Tab = 'orders' | 'samples' | 'trade' | 'messages' | 'subscribers'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'orders', label: 'Orders' },
   { id: 'samples', label: 'Samples' },
-  { id: 'trade', label: 'Trade' },
+  { id: 'trade', label: 'Contractors' },
   { id: 'messages', label: 'Messages' },
   { id: 'subscribers', label: 'Subscribers' },
 ]
@@ -299,7 +299,7 @@ export function Admin() {
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = match?.[1] ?? `strata-${tab}.csv`
+      link.download = match?.[1] ?? `alsalem-${tab}.csv`
       document.body.appendChild(link)
       link.click()
       link.remove()
@@ -325,7 +325,7 @@ export function Admin() {
           <div className="admin-note__body">
             <p className="lead">
               This storefront is running in preview mode, so requests stay in the browser. The admin desk signs in to
-              the STRATA backend to manage real orders, sample boxes, trade applications and messages.
+              the Al-Salem Store backend to manage real orders, sample requests, contractor applications and messages.
             </p>
             <ol className="admin-note__steps">
               <li>
@@ -348,7 +348,7 @@ export function Admin() {
                 <div>
                   <strong>Sign in here</strong>
                   <p>
-                    Development credentials are <code>admin@strata.supply</code> / <code>strata-admin-dev</code> unless
+                    Development credentials are <code>admin@alsalem.store</code> / <code>alsalem-admin-dev</code> unless
                     you changed them in <code>backend/.env</code>.
                   </p>
                 </div>
@@ -378,7 +378,7 @@ export function Admin() {
             </div>
             <div className="page-hero__aside">
               <p className="lead">
-                Manage order requests, sample boxes, trade applications and messages from the STRATA storefront.
+                Manage order requests, sample requests, contractor applications and messages from the Al-Salem Store storefront.
               </p>
               <p className="page-hero__meta">Authorised staff only · sessions expire after 12 hours</p>
             </div>
@@ -400,7 +400,7 @@ export function Admin() {
                   value={loginEmail}
                   onChange={setLoginEmail}
                   autoComplete="username"
-                  placeholder="admin@strata.supply"
+                  placeholder="admin@alsalem.store"
                 />
                 <Field
                   label="Password"
@@ -421,8 +421,8 @@ export function Admin() {
               <p className="eyebrow">From the desk</p>
               <ul>
                 <li>Confirm order requests and send proforma invoices.</li>
-                <li>Move sample boxes and trade applications through review.</li>
-                <li>Export any register as a CSV for your accounts or workshop.</li>
+                <li>Move sample requests and contractor applications through review.</li>
+                <li>Export any register as a CSV for accounts or the yard.</li>
               </ul>
             </aside>
           </div>
@@ -500,12 +500,12 @@ export function Admin() {
               </span>
             </div>
             <div className="admin-stat">
-              <span className="admin-stat__label">Sample boxes</span>
+              <span className="admin-stat__label">Sample requests</span>
               <strong className="admin-stat__value">{stats.samples.total}</strong>
               <span className="admin-stat__sub">{stats.samples.open} awaiting dispatch</span>
             </div>
             <div className="admin-stat">
-              <span className="admin-stat__label">Trade applications</span>
+              <span className="admin-stat__label">Contractor applications</span>
               <strong className="admin-stat__value">{stats.tradeApplications.total}</strong>
               <span className="admin-stat__sub">{stats.tradeApplications.open} under review</span>
             </div>
@@ -517,7 +517,7 @@ export function Admin() {
             <div className="admin-stat">
               <span className="admin-stat__label">Subscribers</span>
               <strong className="admin-stat__value">{stats.subscribers.total}</strong>
-              <span className="admin-stat__sub">The Quarry Notes</span>
+              <span className="admin-stat__sub">The Site Bulletin</span>
             </div>
           </div>
 
@@ -581,12 +581,12 @@ export function Admin() {
                           <a href={`mailto:${order.customer.email}`}>{order.customer.email}</a>
                           {order.customer.phone ? ` · ${order.customer.phone}` : ''}
                           <br />
-                          {order.customer.customerType === 'practice' ? 'Practice / studio' : 'Private client'}
+                          {order.customer.customerType === 'practice' ? 'Contractor / company' : 'Private client'}
                           {order.customer.vatNumber ? ` · VAT ${order.customer.vatNumber}` : ''}
                         </p>
                       </div>
                       <div>
-                        <h4>Ship to</h4>
+                        <h4>Deliver to</h4>
                         <p>{addressText(order.shipping)}</p>
                         <h4>Delivery &amp; payment</h4>
                         <p>
@@ -621,7 +621,7 @@ export function Admin() {
                         Subtotal {money(order.subtotal)} · Freight {order.freight === 0 ? 'complimentary' : money(order.freight)}
                       </span>
                       <strong>
-                        Total {money(order.total)} {order.currency}
+                        Total {money(order.total)}
                       </strong>
                     </footer>
                   </article>
@@ -660,7 +660,7 @@ export function Admin() {
                         </p>
                       </div>
                       <div>
-                        <h4>Ship to</h4>
+                        <h4>Deliver to</h4>
                         <p>{addressText(request.shipping)}</p>
                       </div>
                       <div>
@@ -686,13 +686,13 @@ export function Admin() {
           {tab === 'trade' && (
             <div className="admin-list">
               {trade.length === 0 && !loading ? (
-                <div className="admin-empty">No trade applications yet.</div>
+                <div className="admin-empty">No contractor applications yet.</div>
               ) : (
                 trade.map((application) => (
                   <article className="admin-card" key={application.reference}>
                     <header className="admin-card__head">
                       <div>
-                        <p className="eyebrow">Trade application · {formatDate(application.createdAt)}</p>
+                        <p className="eyebrow">Contractor application · {formatDate(application.createdAt)}</p>
                         <h3>
                           {application.practiceName} <span className="admin-card__ref">{application.reference}</span>
                         </h3>
@@ -714,7 +714,7 @@ export function Admin() {
                         </p>
                       </div>
                       <div>
-                        <h4>Practice</h4>
+                        <h4>Company</h4>
                         <p>
                           {application.country}
                           {application.website ? (
